@@ -1,0 +1,11 @@
+name = "daily-dev-log-discord"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+
+[vars]
+GITHUB_OWNER = "Kim-sangjae"
+GITHUB_REPO = "daily-dev-log"
+GITHUB_BRANCH = "main"
+DISCORD_APPLICATION_ID = "SET_DURING_SETUP"
+DISCORD_GUILD_ID = "SET_DURING_SETUP"
+DISCORD_USER_ID = "SET_DURING_SETUP"
