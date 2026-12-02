@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:2 interaction:1577722442795982858 -->
+<!-- shop-stage:3 interaction:1577731105014939860 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -19,11 +19,21 @@
     input, button { font: inherit; padding: .45rem .7rem; border: 1px solid #64796a; border-radius: .4rem; }
     button { background: #294d3a; color: white; cursor: pointer; margin: .4rem .25rem 0 0; }
     small { display: inline-block; background: #e4ebe2; padding: .12rem .45rem; border-radius: .3rem; }
+    
+    
+    
+    
+    
   </style>
 </head>
 <body>
+  
   <main>
     <h1>일상의 물건</h1>
+    
+    
+    
+    <label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
     
     <ul id="products" aria-label="상품 목록">
       <li>
@@ -49,7 +59,44 @@
       </li>
     </ul>
     
+    
+    
+    
+    
+    
   </main>
-  
+  <script>
+    const search = document.querySelector("#search");
+    const cards = [...document.querySelectorAll("#products li")];
+    const category = document.querySelector("#category");
+    const priceSort = document.querySelector("#price-sort");
+    function filterCatalog() {
+      const query = search.value.trim().toLowerCase();
+      for (const card of cards) {
+        const nameMatches = card.querySelector("h2").textContent.toLowerCase().includes(query);
+        const categoryMatches = !category?.value || card.querySelector("small")?.textContent === category.value;
+        card.hidden = !nameMatches || !categoryMatches;
+      }
+      document.querySelector("#no-results").hidden = cards.some(card => !card.hidden);
+    }
+    search.addEventListener("input", filterCatalog);
+    category?.addEventListener("change", filterCatalog);
+    priceSort?.addEventListener("change", () => {
+      const order = cards.map((card, index) => ({ card, price: products[index].price }));
+      if (priceSort.value === "asc") order.sort((a, b) => a.price - b.price);
+      if (priceSort.value === "desc") order.sort((a, b) => b.price - a.price);
+      document.querySelector("#products").append(...order.map(({ card }) => card));
+    });
+    document.querySelector("#filter-reset")?.addEventListener("click", () => {
+      search.value = "";
+      category.value = "";
+      filterCatalog();
+    });
+    
+    
+    
+    
+    
+  </script>
 </body>
 </html>
