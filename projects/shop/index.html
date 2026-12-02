@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- shop-stage:2 interaction:1577722442795982858 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -14,28 +15,41 @@
     .product-icon { display: grid; place-items: center; min-height: 10rem; background: #e4ebe2; border-radius: .65rem; font-size: 3.5rem; }
     h2 { margin: .85rem 0 .25rem; font-size: 1.125rem; }
     p { margin: 0; font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+    input, button { font: inherit; padding: .45rem .7rem; border: 1px solid #64796a; border-radius: .4rem; }
+    button { background: #294d3a; color: white; cursor: pointer; margin: .4rem .25rem 0 0; }
+    small { display: inline-block; background: #e4ebe2; padding: .12rem .45rem; border-radius: .3rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>일상의 물건</h1>
-    <ul aria-label="상품 목록">
+    
+    <ul id="products" aria-label="상품 목록">
       <li>
         <div class="product-icon" aria-hidden="true">👜</div>
         <h2>린넨 토트백</h2>
+        <small>가방</small>
         <p>24,000원</p>
+        
       </li>
       <li>
         <div class="product-icon" aria-hidden="true">☕</div>
         <h2>세라믹 머그</h2>
+        <small>주방</small>
         <p>18,000원</p>
+        
       </li>
       <li>
         <div class="product-icon" aria-hidden="true">📓</div>
         <h2>포켓 노트</h2>
+        <small>문구</small>
         <p>6,000원</p>
+        
       </li>
     </ul>
+    
   </main>
+  
 </body>
 </html>
