@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:3 interaction:1577731105014939860 -->
+<!-- shop-stage:4 interaction:1578063399600918771 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -41,26 +41,26 @@
         <h2>린넨 토트백</h2>
         <small>가방</small>
         <p>24,000원</p>
-        
+        <button type="button" data-add="0" aria-label="린넨 토트백 장바구니에 담기">담기</button>
       </li>
       <li>
         <div class="product-icon" aria-hidden="true">☕</div>
         <h2>세라믹 머그</h2>
         <small>주방</small>
         <p>18,000원</p>
-        
+        <button type="button" data-add="1" aria-label="세라믹 머그 장바구니에 담기">담기</button>
       </li>
       <li>
         <div class="product-icon" aria-hidden="true">📓</div>
         <h2>포켓 노트</h2>
         <small>문구</small>
         <p>6,000원</p>
-        
+        <button type="button" data-add="2" aria-label="포켓 노트 장바구니에 담기">담기</button>
       </li>
     </ul>
     
     
-    
+    <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul></section>
     
     
     
@@ -94,6 +94,116 @@
     });
     
     
+    const products = [{"name":"린넨 토트백","price":24000,"swatch":"👜","category":"가방"},{"name":"세라믹 머그","price":18000,"swatch":"☕","category":"주방"},{"name":"포켓 노트","price":6000,"swatch":"📓","category":"문구"}];
+    const adjustable = false;
+    const persistent = false;
+    const storageKey = "daily-dev-log:shop-cart";
+    const variantKey = "daily-dev-log:shop-cart-options";
+    const variantsEnabled = false;
+    const variantLabels = [["내추럴", "오트"], ["화이트", "아이보리"], ["포레스트", "오프화이트"]];
+    const won = new Intl.NumberFormat("ko-KR");
+    const cart = products.map(() => 0);
+    if (persistent) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved)) {
+          for (const index of cart.keys()) {
+            if (Number.isInteger(saved[index]) && saved[index] >= 0 && saved[index] <= 99) cart[index] = saved[index];
+          }
+        }
+      } catch {}
+    }
+    const variants = cart.map(quantity => [quantity, 0]);
+    if (variantsEnabled) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(variantKey));
+        for (const [index, pair] of variants.entries()) {
+          const extra = saved?.[index];
+          if (Number.isInteger(extra) && extra >= 0 && extra <= pair[0]) {
+            pair[0] -= extra;
+            pair[1] = extra;
+          }
+        }
+      } catch {}
+    }
+    function cartLines() {
+      return variants.flatMap((pair, index) => pair.flatMap((quantity, variant) => {
+        if (!quantity) return [];
+        const product = products[index];
+        const name = variantsEnabled ? product.name + " · " + variantLabels[index][variant] : product.name;
+        return [{ index, variant, quantity, name, amount: product.price * quantity }];
+      }));
+    }
+    const list = document.querySelector("#cart-items");
+    const undoButton = document.querySelector("#cart-undo");
+    const cartLimit = document.querySelector("#cart-limit");
+    let removedLine;
+    function renderCart() {
+      list.replaceChildren();
+      for (const { index, variant, quantity, name } of cartLines()) {
+        const item = document.createElement("li");
+        item.textContent = name + " × " + quantity;
+        if (adjustable) {
+          for (const [label, change] of [["−", -1], ["+", 1], ["삭제", -quantity]]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.setAttribute("aria-label", name + " " + label);
+            button.addEventListener("click", () => {
+              if (undoButton && label === "삭제") removedLine = { index, variant, quantity };
+              updateCart(index, change, variant);
+            });
+            item.append(button);
+          }
+        }
+        list.append(item);
+      }
+      const count = cart.reduce((sum, quantity) => sum + quantity, 0);
+      const navCount = document.querySelector("#nav-cart-count");
+      const checkoutLink = document.querySelector("#checkout-link");
+      if (navCount) navCount.textContent = count;
+      if (checkoutLink) checkoutLink.hidden = !count;
+      if (undoButton) undoButton.hidden = !removedLine;
+      document.querySelector("#cart-count").textContent = count ? "상품 " + count + "개" : "장바구니가 비어 있습니다.";
+      if (adjustable) {
+        const total = cart.reduce((sum, quantity, index) => sum + quantity * products[index].price, 0);
+        document.querySelector("#cart-total").textContent = "합계 " + won.format(total) + "원";
+      }
+    }
+    function refreshCart() {
+      for (const [index, [first, second]] of variants.entries()) cart[index] = first + second;
+      if (persistent) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(cart));
+          if (variantsEnabled) localStorage.setItem(variantKey, JSON.stringify(variants.map(pair => pair[1])));
+        } catch {}
+      }
+      renderCart();
+      window.dispatchEvent(new Event("shop-cart-change"));
+    }
+    function updateCart(index, change, variant = 0) {
+      const pair = variants[index];
+      const before = pair[variant];
+      pair[variant] = Math.max(0, Math.min(99 - pair[1 - variant], before + change));
+      if (cartLimit) cartLimit.textContent = change > 0 && pair[variant] - before < change ? "같은 상품은 옵션을 합쳐 최대 99개까지 담을 수 있어요." : "";
+      refreshCart();
+    }
+    function clearCart() {
+      for (const pair of variants) pair.fill(0);
+      removedLine = undefined;
+      refreshCart();
+    }
+    undoButton?.addEventListener("click", () => {
+      if (!removedLine) return;
+      const { index, variant, quantity } = removedLine;
+      removedLine = undefined;
+      updateCart(index, quantity, variant);
+    });
+    for (const button of document.querySelectorAll("[data-add]")) {
+      button.addEventListener("click", () => updateCart(Number(button.dataset.add), 1));
+    }
+    renderCart();
+  
     
     
     
