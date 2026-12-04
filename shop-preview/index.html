@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:6 interaction:1578428142660624515 -->
+<!-- shop-stage:7 interaction:1578428231525081088 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -20,6 +20,13 @@
     button { background: #294d3a; color: white; cursor: pointer; margin: .4rem .25rem 0 0; }
     small { display: inline-block; background: #e4ebe2; padding: .12rem .45rem; border-radius: .3rem; }
     
+    body { background: #fffdf9; color: #1b2821; }
+    .store-header { max-width: 62rem; margin: 0 auto 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid #d9ded6; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .store-header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    a { color: #294d3a; text-underline-offset: .25em; }
+    .wordmark { font-family: Georgia, serif; font-weight: 700; text-decoration: none; }
+    :focus-visible { outline: 2px solid #8a582b; outline-offset: 4px; }
+    
     
     
     
@@ -27,12 +34,17 @@
   </style>
 </head>
 <body>
-  
-  <main>
+  <header class="store-header"><a class="wordmark" href="#home">일상의 물건</a><nav id="shop-navigation"  aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니</a>
+    
+    
+    
+    
+    </nav></header>
+  <main id="home">
     <h1>일상의 물건</h1>
     
     
-    
+    <section id="catalog" aria-label="전체 상품">
     <label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
     
     <ul id="products" aria-label="상품 목록">
@@ -58,7 +70,7 @@
         <button type="button" data-add="2" aria-label="포켓 노트 장바구니에 담기">담기</button>
       </li>
     </ul>
-    
+    </section>
     
     <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul><p id="cart-total"></p></section>
     
