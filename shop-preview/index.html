@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:9 interaction:1579433360231501916 -->
+<!-- shop-stage:10 interaction:1579433389394501652 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -39,6 +39,25 @@
     #products li:target { outline: 2px solid #876440; outline-offset: 3px; }
     
     
+    .product-photo, .product-illustration { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; border-radius: .65rem; }
+    .product-illustration { position: relative; overflow: hidden; background: radial-gradient(ellipse at 42% 22%, #faf4e6, #ddd0b8); }
+    .product-illustration::before, .product-illustration::after { content: ""; position: absolute; }
+    .item-0::before { inset: 36% 27% 13%; border-radius: 8% 8% 13% 13%; background: linear-gradient(100deg, #bea585, #e0c9a5 55%, #c9ab85); box-shadow: .5rem .8rem 1.3rem #68553947; transform: rotate(-8deg); }
+    .item-0::after { inset: 14% 41% 51%; border: .38rem solid #c8ab87; border-bottom: 0; border-radius: 45% 45% 0 0; transform: rotate(-8deg); }
+    .item-2 { background: radial-gradient(ellipse at 35% 20%, #e8eee5, #b1bfae); }
+    .item-2::before { inset: 17% 32%; border-radius: .4rem; background: linear-gradient(95deg, #1d3e30 10%, #42644e 12%, #294d3a 80%); box-shadow: .6rem .8rem 1.25rem #182d2450; transform: rotate(12deg); }
+    .item-2::after { inset: 36% 41% 46%; border-block: 1px solid #cdae74; transform: rotate(12deg); }
+    .shop-panel { display: none; margin-block: 2rem; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #d9ded6; border-radius: 1rem; background: #fff; }
+    .shop-panel:target { display: block; }
+    .shop-panel h2 { font-size: 1.6rem; }
+    .shop-panel form, .shop-panel fieldset { display: grid; gap: .75rem; max-width: 30rem; }
+    .shop-panel input, .shop-panel select, .shop-panel button { max-width: 100%; }
+    .detail-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 17rem),1fr)); }
+    .detail-image { overflow: hidden; border-radius: .65rem; }
+    .detail-image[data-zoom] > * { transform: scale(1.32); }
+    .catalog-controls { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-block: .75rem; }
+    .shop-panel [role="alert"] { color: #8d3326; }
+  
     
   </style>
 </head>
@@ -58,21 +77,21 @@
     
     <ul id="products" aria-label="상품 목록">
       <li id="product-0">
-        <div class="product-icon" aria-hidden="true">👜</div>
+        <div class="product-illustration item-0" role="img" aria-label="린넨 토트백 제품 일러스트"></div>
         <h2>린넨 토트백</h2>
         <small>가방</small>
         <p>24,000원</p>
         <button type="button" data-add="0" aria-label="린넨 토트백 장바구니에 담기">담기</button>
       </li>
       <li id="product-1">
-        <div class="product-icon" aria-hidden="true">☕</div>
+        <img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540">
         <h2>세라믹 머그</h2>
         <small>주방</small>
         <p>18,000원</p>
         <button type="button" data-add="1" aria-label="세라믹 머그 장바구니에 담기">담기</button>
       </li>
       <li id="product-2">
-        <div class="product-icon" aria-hidden="true">📓</div>
+        <div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div>
         <h2>포켓 노트</h2>
         <small>문구</small>
         <p>6,000원</p>
