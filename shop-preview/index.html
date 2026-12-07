@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:8 interaction:1578702400892571730 -->
+<!-- shop-stage:9 interaction:1579433360231501916 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -34,6 +34,10 @@
     .hero a { display: inline-block; background: #fffdf9; border-radius: .35rem; padding: .65rem 1rem; margin-top: 1.5rem; font-weight: 700; }
     
     
+    .featured { padding: 1rem 1.25rem; margin-bottom: 2rem; border-left: .2rem solid #876440; background: #f0ede7; }
+    .featured a { display: inline-block; margin: .5rem 1rem .5rem 0; }
+    #products li:target { outline: 2px solid #876440; outline-offset: 3px; }
+    
     
     
   </style>
@@ -48,26 +52,26 @@
   <main id="home">
     <section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>
     
-    
+    <section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>
     <section id="catalog" aria-label="전체 상품">
     <label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
     
     <ul id="products" aria-label="상품 목록">
-      <li>
+      <li id="product-0">
         <div class="product-icon" aria-hidden="true">👜</div>
         <h2>린넨 토트백</h2>
         <small>가방</small>
         <p>24,000원</p>
         <button type="button" data-add="0" aria-label="린넨 토트백 장바구니에 담기">담기</button>
       </li>
-      <li>
+      <li id="product-1">
         <div class="product-icon" aria-hidden="true">☕</div>
         <h2>세라믹 머그</h2>
         <small>주방</small>
         <p>18,000원</p>
         <button type="button" data-add="1" aria-label="세라믹 머그 장바구니에 담기">담기</button>
       </li>
-      <li>
+      <li id="product-2">
         <div class="product-icon" aria-hidden="true">📓</div>
         <h2>포켓 노트</h2>
         <small>문구</small>
@@ -110,6 +114,13 @@
       filterCatalog();
     });
     
+    for (const link of document.querySelectorAll(".featured a")) {
+      link.addEventListener("click", () => {
+        search.value = "";
+        if (category) category.value = "";
+        search.dispatchEvent(new Event("input"));
+      });
+    }
     
     const products = [{"name":"린넨 토트백","price":24000,"swatch":"👜","category":"가방"},{"name":"세라믹 머그","price":18000,"swatch":"☕","category":"주방"},{"name":"포켓 노트","price":6000,"swatch":"📓","category":"문구"}];
     const adjustable = true;
