@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:10 interaction:1579433389394501652 -->
+<!-- shop-stage:11 interaction:1579433547435876433 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -78,21 +78,21 @@
     <ul id="products" aria-label="상품 목록">
       <li id="product-0">
         <div class="product-illustration item-0" role="img" aria-label="린넨 토트백 제품 일러스트"></div>
-        <h2>린넨 토트백</h2>
+        <h2><a href="#detail-0">린넨 토트백</a></h2>
         <small>가방</small>
         <p>24,000원</p>
         <button type="button" data-add="0" aria-label="린넨 토트백 장바구니에 담기">담기</button>
       </li>
       <li id="product-1">
         <img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540">
-        <h2>세라믹 머그</h2>
+        <h2><a href="#detail-1">세라믹 머그</a></h2>
         <small>주방</small>
         <p>18,000원</p>
         <button type="button" data-add="1" aria-label="세라믹 머그 장바구니에 담기">담기</button>
       </li>
       <li id="product-2">
         <div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div>
-        <h2>포켓 노트</h2>
+        <h2><a href="#detail-2">포켓 노트</a></h2>
         <small>문구</small>
         <p>6,000원</p>
         <button type="button" data-add="2" aria-label="포켓 노트 장바구니에 담기">담기</button>
@@ -102,6 +102,35 @@
     
     <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul><p id="cart-total"></p></section>
     
+    <section class="shop-panel" id="detail-0" aria-labelledby="detail-title-0">
+      <a href="#catalog">상품 목록</a><div class="detail-grid">
+      <div><div class="detail-image"><div class="product-illustration item-0" role="img" aria-label="린넨 토트백 제품 일러스트"></div></div>
+      </div>
+      <div><h2 id="detail-title-0">린넨 토트백</h2><p>가벼운 외출과 장보기에 어울리는 넉넉한 직물 가방.</p><p>24,000원</p>
+      
+      
+      
+      </div></div></section><section class="shop-panel" id="detail-1" aria-labelledby="detail-title-1">
+      <a href="#catalog">상품 목록</a><div class="detail-grid">
+      <div><div class="detail-image"><img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540"></div>
+      </div>
+      <div><h2 id="detail-title-1">세라믹 머그</h2><p>매일 사용하는 손잡이 달린 세라믹 컵.</p><p>18,000원</p>
+      
+      
+      
+      </div></div></section><section class="shop-panel" id="detail-2" aria-labelledby="detail-title-2">
+      <a href="#catalog">상품 목록</a><div class="detail-grid">
+      <div><div class="detail-image"><div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div></div>
+      </div>
+      <div><h2 id="detail-title-2">포켓 노트</h2><p>가방에 넣어 다니기 좋은 작은 무선 노트.</p><p>6,000원</p>
+      
+      
+      
+      </div></div></section>
+    
+    
+    
+  
     
     
   </main>
@@ -252,6 +281,36 @@
     renderCart();
   
     
+    for (const button of document.querySelectorAll("[data-zoom-image]")) {
+      button.addEventListener("click", () => {
+        const active = button.previousElementSibling.toggleAttribute("data-zoom");
+        button.setAttribute("aria-pressed", String(active));
+        button.textContent = active ? "전체 보기" : "확대 보기";
+      });
+    }
+    for (const option of document.querySelectorAll("[data-option]")) {
+      const panel = option.closest(".shop-panel");
+      option.addEventListener("change", () => {
+        const soldOut = option.value === "sold-out";
+        panel.querySelector("[data-stock]").textContent = soldOut ? "선택한 옵션은 품절입니다." : "구매 가능한 옵션입니다.";
+        const button = panel.querySelector("[data-add-detail] button");
+        if (button) button.disabled = soldOut;
+      });
+    }
+    for (const form of document.querySelectorAll("[data-add-detail]")) {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const index = Number(form.dataset.addDetail);
+        const option = form.closest(".shop-panel").querySelector("[data-option]").value;
+        if (option === "sold-out") return;
+        const before = cart[index];
+        updateCart(index, Number(form.elements.quantity.value), option === "alternate" ? 1 : 0);
+        const added = cart[index] - before;
+        form.querySelector("[data-added]").textContent = added ? added + "개를 담았습니다." : "이 상품은 최대 99개까지 담을 수 있습니다.";
+      });
+    }
+    
+  
     
     
   </script>
