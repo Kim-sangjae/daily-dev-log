@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:16 interaction:1580448960424706189 -->
+<!-- shop-stage:17 interaction:1580449035934761115 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -63,7 +63,7 @@
 </head>
 <body>
   <header class="store-header"><a class="wordmark" href="#home">일상의 물건</a><nav id="shop-navigation"  aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니</a>
-    
+    <a href="#login">샘플 로그인</a>
     
     
     
@@ -130,7 +130,10 @@
       <form data-add-detail="2"><label>수량 <input name="quantity" type="number" min="1" max="99" value="1" required></label><button>장바구니에 담기</button><p data-added role="status"></p><a href="#cart-title">장바구니 보기</a></form>
       
       </div></div></section>
-    
+    <section class="shop-panel" id="login" aria-labelledby="login-title"><h2 id="login-title">샘플 로그인</h2>
+      <p>체험 코드 <strong>demo</strong></p><form id="demo-login">
+      <label>체험 코드 <input name="code" required autocomplete="off"></label><button>확인</button><p id="login-status" role="status"></p></form>
+      </section>
     
     
   
@@ -313,6 +316,98 @@
       });
     }
     
+    const signedKey = "daily-dev-log:shop-demo-session";
+    const ordersKey = "daily-dev-log:shop-demo-orders";
+    function loadDemo(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    }
+    function saveDemo(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+    let signedIn = false && loadDemo(signedKey, false) === true;
+    let orders = loadDemo(ordersKey, []);
+    if (!Array.isArray(orders)) orders = [];
+    const login = document.querySelector("#demo-login");
+    const loginStatus = document.querySelector("#login-status");
+    const logout = document.querySelector("#logout");
+    const orderFilter = document.querySelector("#order-filter");
+    function renderAccount() {
+      if (logout) logout.hidden = !signedIn;
+      login.hidden = signedIn;
+      loginStatus.textContent = signedIn ? "샘플 고객으로 로그인했습니다." : "";
+      if (signedIn && logout) logout.before(loginStatus);
+      else login.append(loginStatus);
+      const out = document.querySelector("#account-signed-out");
+      const inside = document.querySelector("#account-signed-in");
+      if (out) out.hidden = signedIn;
+      if (inside) inside.hidden = !signedIn;
+      const history = document.querySelector("#order-history");
+      if (!history) return;
+      history.replaceChildren();
+      const displayed = orders.filter(order => !orderFilter?.value || (order.status || "placed") === orderFilter.value);
+      const empty = document.querySelector("#order-empty");
+      empty.hidden = displayed.length > 0;
+      empty.textContent = orderFilter?.value ? "해당 상태의 주문이 없어요." : "아직 체험 주문이 없어요.";
+      for (const order of displayed) {
+        const item = document.createElement("li");
+        item.textContent = order.id + " · " + won.format(order.total) + "원" + (false ? " · " + (order.status === "cancel-requested" ? "취소 요청" : "접수") : "");
+        if (false) {
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "주문 상세";
+          details.append(summary);
+          for (const line of order.lines) {
+            const text = document.createElement("p");
+            text.textContent = line.name + " × " + line.quantity + " · " + won.format(line.amount) + "원";
+            details.append(text);
+          }
+          const shipping = document.createElement("p");
+          shipping.textContent = order.address + " · 배송비 " + won.format(order.shipping) + "원 · " + order.method;
+          details.append(shipping);
+          if (false && order.status !== "cancel-requested") {
+            const cancel = document.createElement("button");
+            cancel.type = "button";
+            cancel.textContent = "모의 취소 요청";
+            cancel.addEventListener("click", () => {
+              if (!signedIn) return;
+              order.status = "cancel-requested";
+              saveDemo(ordersKey, orders);
+              renderAccount();
+            });
+            details.append(cancel);
+          }
+          item.append(details);
+        }
+        history.append(item);
+      }
+    }
+    login.addEventListener("submit", event => {
+      event.preventDefault();
+      if (login.elements.code.value.trim().toLowerCase() !== "demo") {
+        loginStatus.textContent = "체험 코드 demo를 입력해 주세요.";
+        return;
+      }
+      if (false) {
+        signedIn = true;
+        saveDemo(signedKey, true);
+        login.reset();
+        renderAccount();
+        window.dispatchEvent(new Event("shop-account-change"));
+      } else {
+        loginStatus.textContent = "체험 코드가 확인됐어요. 다음 로그인 단계에서 계정이 열립니다.";
+      }
+    });
+    logout?.addEventListener("click", () => {
+      signedIn = false;
+      saveDemo(signedKey, false);
+      renderAccount();
+      window.dispatchEvent(new Event("shop-account-change"));
+      window.dispatchEvent(new Event("shop-cart-change"));
+    });
+    renderAccount();
+    orderFilter?.addEventListener("change", renderAccount);
+    
+  
   
     
     
