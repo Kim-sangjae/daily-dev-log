@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:17 interaction:1580449035934761115 -->
+<!-- shop-stage:18 interaction:1580823179910324324 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -133,7 +133,7 @@
     <section class="shop-panel" id="login" aria-labelledby="login-title"><h2 id="login-title">샘플 로그인</h2>
       <p>체험 코드 <strong>demo</strong></p><form id="demo-login">
       <label>체험 코드 <input name="code" required autocomplete="off"></label><button>확인</button><p id="login-status" role="status"></p></form>
-      </section>
+      <button type="button" id="logout" hidden>로그아웃</button></section>
     
     
   
@@ -324,7 +324,7 @@
     function saveDemo(key, value) {
       try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
     }
-    let signedIn = false && loadDemo(signedKey, false) === true;
+    let signedIn = true && loadDemo(signedKey, false) === true;
     let orders = loadDemo(ordersKey, []);
     if (!Array.isArray(orders)) orders = [];
     const login = document.querySelector("#demo-login");
@@ -387,7 +387,7 @@
         loginStatus.textContent = "체험 코드 demo를 입력해 주세요.";
         return;
       }
-      if (false) {
+      if (true) {
         signedIn = true;
         saveDemo(signedKey, true);
         login.reset();
