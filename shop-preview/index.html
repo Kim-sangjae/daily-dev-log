@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:20 interaction:1580823395535290398 -->
+<!-- shop-stage:21 interaction:1580823957085491220 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -103,7 +103,7 @@
     </ul>
     </section>
     
-    <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul><p id="cart-total"></p></section>
+    <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul><p id="cart-total"></p><a href="#checkout">주문서 보기</a></section>
     
     <section class="shop-panel" id="detail-0" aria-labelledby="detail-title-0">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
@@ -143,7 +143,12 @@
     
     
   </div></section>
-    
+    <section class="shop-panel" id="checkout" aria-labelledby="checkout-title"><h2 id="checkout-title">주문서</h2>
+      <a href="#cart-title">장바구니 돌아가기</a><ul id="checkout-items"></ul><p id="checkout-subtotal"></p>
+      <p id="checkout-shipping"></p><p id="checkout-total"></p>
+      
+      
+      </section>
   
     
     
@@ -415,6 +420,102 @@
     renderAccount();
     orderFilter?.addEventListener("change", renderAccount);
     
+    const checkout = document.querySelector("#checkout-form");
+    const orderButton = document.querySelector("#place-order");
+    const checkoutMessage = document.querySelector("#checkout-message");
+    const coupons = document.querySelector("#coupon-code");
+    const preferredAddress = document.querySelector("#preferred-address");
+    const addressKey = "daily-dev-log:shop-preferred-address";
+    const errors = document.querySelector("#checkout-errors");
+    let couponApplied = false;
+    let confirmed;
+    function getOrder() {
+      const lines = cartLines();
+      const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
+      const shipping = false && subtotal > 0 && subtotal < 50000 ? 3000 : 0;
+      const discount = couponApplied ? Math.min(5000, subtotal) : 0;
+      return { lines, subtotal, shipping, discount, total: subtotal + shipping - discount };
+    }
+    function resetConfirmation() {
+      confirmed = undefined;
+      if (orderButton) orderButton.hidden = true;
+      if (checkoutMessage) checkoutMessage.textContent = "";
+    }
+    function renderCheckout() {
+      resetConfirmation();
+      const order = getOrder();
+      const list = document.querySelector("#checkout-items");
+      list.replaceChildren();
+      for (const line of order.lines) {
+        const item = document.createElement("li");
+        item.textContent = line.name + " × " + line.quantity;
+        list.append(item);
+      }
+      document.querySelector("#checkout-subtotal").textContent = order.lines.length ? "상품 금액 " + won.format(order.subtotal) + "원" : "장바구니에 상품을 담아 주세요.";
+      if (false) {
+        document.querySelector("#checkout-shipping").textContent = "배송비 " + won.format(order.shipping) + "원";
+        document.querySelector("#checkout-total").textContent = "주문 합계 " + won.format(order.total) + "원" + (order.discount ? " · 할인 " + won.format(order.discount) + "원" : "");
+      }
+    }
+    document.querySelector("#apply-coupon")?.addEventListener("click", () => {
+      couponApplied = coupons.value.trim().toUpperCase() === "DEMO5";
+      document.querySelector("#coupon-status").textContent = couponApplied ? "체험 쿠폰을 적용했어요." : "쿠폰을 사용할 수 없어요.";
+      renderCheckout();
+    });
+    if (preferredAddress) {
+      const savedAddress = loadDemo(addressKey, "");
+      preferredAddress.value = savedAddress;
+      checkout.elements.address.value = savedAddress;
+      preferredAddress.addEventListener("change", () => {
+        if (!signedIn) return;
+        const selected = preferredAddress.value;
+        saveDemo(addressKey, selected);
+        checkout.elements.address.value = selected;
+        document.querySelector("#address-status").textContent = selected ? "기본 배송지를 저장했어요." : "기본 배송지를 지웠어요.";
+        resetConfirmation();
+      });
+    }
+    if (errors) checkout.noValidate = true;
+    window.addEventListener("shop-cart-change", renderCheckout);
+    checkout?.addEventListener("change", resetConfirmation);
+    checkout?.addEventListener("submit", event => {
+      event.preventDefault();
+      const order = getOrder();
+      if (errors) {
+        const invalid = Array.from(checkout.querySelectorAll("select[required]")).filter(field => !field.value);
+        errors.hidden = invalid.length === 0;
+        errors.textContent = invalid.map(field => field.name === "address" ? "체험 배송지를 선택하세요." : "모의 결제 수단을 선택하세요.").join(" ");
+        if (invalid.length) { invalid[0].focus(); return; }
+      }
+      if (!order.lines.length) { checkoutMessage.textContent = "장바구니에 상품을 담아 주세요."; return; }
+      if (!signedIn && orderButton) { checkoutMessage.textContent = "상단의 샘플 로그인부터 완료해 주세요."; return; }
+      confirmed = { ...order, address: checkout.elements.address.value, method: checkout.elements.method?.value ?? "" };
+      checkoutMessage.textContent = confirmed.address + " · " + won.format(order.total) + "원" + (confirmed.method ? " · " + confirmed.method : "");
+      if (orderButton) orderButton.hidden = false;
+    });
+    orderButton?.addEventListener("click", () => {
+      if (!confirmed || !signedIn) return;
+      if (false && (confirmed.address !== checkout.elements.address.value || confirmed.method !== checkout.elements.method.value)) {
+        resetConfirmation();
+        checkoutMessage.textContent = "입력값이 변경됐어요. 주문 확인부터 다시 진행해 주세요.";
+        return;
+      }
+      const order = { ...confirmed, id: "DEMO-" + crypto.randomUUID().slice(0, 8).toUpperCase() };
+      orders.unshift(order);
+      saveDemo(ordersKey, orders);
+      renderAccount();
+      if (false) {
+        couponApplied = false;
+        if (coupons) coupons.value = "";
+        const couponStatus = document.querySelector("#coupon-status");
+        if (couponStatus) couponStatus.textContent = "";
+        clearCart();
+      }
+      resetConfirmation();
+      checkoutMessage.textContent = "모의 주문 완료 · " + order.id;
+    });
+    renderCheckout();
+  
   
   
     
