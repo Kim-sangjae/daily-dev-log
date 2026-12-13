@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:22 interaction:1581599449795534990 -->
+<!-- shop-stage:23 interaction:1581599470359945267 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -436,7 +436,7 @@
     function getOrder() {
       const lines = cartLines();
       const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
-      const shipping = false && subtotal > 0 && subtotal < 50000 ? 3000 : 0;
+      const shipping = true && subtotal > 0 && subtotal < 50000 ? 3000 : 0;
       const discount = couponApplied ? Math.min(5000, subtotal) : 0;
       return { lines, subtotal, shipping, discount, total: subtotal + shipping - discount };
     }
@@ -456,7 +456,7 @@
         list.append(item);
       }
       document.querySelector("#checkout-subtotal").textContent = order.lines.length ? "상품 금액 " + won.format(order.subtotal) + "원" : "장바구니에 상품을 담아 주세요.";
-      if (false) {
+      if (true) {
         document.querySelector("#checkout-shipping").textContent = "배송비 " + won.format(order.shipping) + "원";
         document.querySelector("#checkout-total").textContent = "주문 합계 " + won.format(order.total) + "원" + (order.discount ? " · 할인 " + won.format(order.discount) + "원" : "");
       }
