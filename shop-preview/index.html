@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:25 interaction:1581599637951750254 -->
+<!-- shop-stage:26 interaction:1581600310369976371 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -368,7 +368,7 @@
       for (const order of displayed) {
         const item = document.createElement("li");
         item.textContent = order.id + " · " + won.format(order.total) + "원" + (false ? " · " + (order.status === "cancel-requested" ? "취소 요청" : "접수") : "");
-        if (false) {
+        if (true) {
           const details = document.createElement("details");
           const summary = document.createElement("summary");
           summary.textContent = "주문 상세";
