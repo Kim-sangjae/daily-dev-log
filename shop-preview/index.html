@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:30 interaction:1582044236046409878 -->
+<!-- shop-stage:31 interaction:1582044267444969582 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -170,7 +170,7 @@
       <a href="#notices">공지 목록</a><h2>상품 교환 안내</h2><p>실제 주문 전 상품 상세의 옵션과 배송 안내를 확인해 주세요.</p></article>
     <section class="shop-panel" id="inquiries" aria-labelledby="inquiry-title"><h2 id="inquiry-title">문의 게시판</h2>
       <details><summary>배송은 며칠 걸리나요?</summary><p>체험 주문은 결제와 배송이 진행되지 않습니다.</p></details>
-      
+      <h3>문의 작성</h3><form id="inquiry-form"><label>제목 <input name="subject" maxlength="60" required></label><label>내용 <textarea name="message" minlength="5" maxlength="500" required></textarea></label><button>확인</button><p id="inquiry-status" role="status"></p></form>
       
       
       
@@ -563,6 +563,86 @@
     });
     renderNotices();
     
+    const inquiryForm = document.querySelector("#inquiry-form");
+    const inquiryStatus = document.querySelector("#inquiry-status");
+    const inquiryList = document.querySelector("#inquiry-list");
+    const operatorButton = document.querySelector("#operator-mode");
+    const inquirySearch = document.querySelector("#inquiry-search");
+    const inquiryPager = null;
+    const inquiryKey = "daily-dev-log:shop-demo-inquiries";
+    let inquiries = loadDemo(inquiryKey, []);
+    if (!Array.isArray(inquiries)) inquiries = [];
+    let operatorMode = false;
+    function renderInquiries() {
+      if (!inquiryList) return;
+      if (!signedIn) operatorMode = false;
+      if (operatorButton) {
+        operatorButton.hidden = !signedIn;
+        operatorButton.setAttribute("aria-pressed", String(operatorMode));
+      }
+      inquiryList.replaceChildren();
+      const query = inquirySearch?.value.trim().toLowerCase();
+      const matches = signedIn ? inquiries.filter(inquiry => !query ||
+        [inquiry.subject, inquiry.message, inquiry.category].some(value => value?.toLowerCase().includes(query))) : [];
+      const visible = inquiryPager ? inquiryPager.slice(matches) : matches;
+      const empty = document.querySelector("#inquiries-empty");
+      empty.hidden = matches.length > 0;
+      empty.textContent = signedIn ? (query ? "검색 결과가 없어요." : "저장된 문의가 없어요.") : "샘플 로그인 후 내 문의가 표시됩니다.";
+      if (!signedIn) return;
+      for (const inquiry of visible) {
+        const item = document.createElement("li");
+        const title = (inquiry.category ? "[" + inquiry.category + "] " : "") + inquiry.subject + " · " + (inquiry.answer ? "답변 완료" : "접수됨");
+        if (false) {
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = title;
+          const message = document.createElement("p");
+          message.textContent = inquiry.message;
+          const answer = document.createElement("p");
+          answer.textContent = inquiry.answer || "아직 답변이 없습니다.";
+          details.append(summary, message, answer);
+          if (operatorMode) {
+            const button = document.createElement("button");
+            button.textContent = "샘플 답변 달기";
+            button.addEventListener("click", () => {
+              inquiry.answer = "문의가 접수되었습니다. 체험 주문은 결제 및 배송이 진행되지 않습니다.";
+              saveDemo(inquiryKey, inquiries);
+              renderInquiries();
+            });
+            details.append(button);
+          }
+          item.append(details);
+        } else item.textContent = title;
+        inquiryList.append(item);
+      }
+    }
+    operatorButton?.addEventListener("click", () => {
+      if (!signedIn) return;
+      operatorMode = !operatorMode;
+      renderInquiries();
+    });
+    inquiryForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const subject = inquiryForm.elements.subject.value.trim();
+      const message = inquiryForm.elements.message.value.trim();
+      if (!subject || message.length < 5) { inquiryStatus.textContent = "제목과 5자 이상의 내용을 입력해 주세요."; return; }
+      if (!inquiryList) { inquiryStatus.textContent = "입력 내용을 확인했습니다. 문의 저장은 다음 단계에서 이용할 수 있어요."; return; }
+      if (!signedIn) { inquiryStatus.textContent = "샘플 로그인부터 완료해 주세요."; return; }
+      inquiries.unshift({ subject, message, category: inquiryForm.elements.category?.value });
+      saveDemo(inquiryKey, inquiries);
+      inquiryForm.reset();
+      inquiryStatus.textContent = "체험 문의가 접수됐어요.";
+      if (inquirySearch) inquirySearch.value = "";
+      inquiryPager?.reset();
+      renderInquiries();
+    });
+    inquirySearch?.addEventListener("input", () => {
+      inquiryPager?.reset();
+      renderInquiries();
+    });
+    window.addEventListener("shop-account-change", renderInquiries);
+    renderInquiries();
+  
     
   
     
