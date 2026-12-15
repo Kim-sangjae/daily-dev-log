@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:35 interaction:1582367076272705629 -->
+<!-- shop-stage:36 interaction:1582367101081878601 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -181,7 +181,7 @@
       <dialog id="event-dialog" aria-labelledby="event-dialog-title"><h2 id="event-dialog-title">겨울의 일상</h2>
       <p>겨울 생활용품을 만나보세요.</p><a id="event-link" href="#events">행사 안내</a>
       <form method="dialog"><button>닫기</button>
-      </form></dialog>
+      <button value="today">오늘 하루 닫기</button></form></dialog>
   
     
   </main>
@@ -663,7 +663,7 @@
       document.querySelector("#event-dates").textContent = winterStart + " ~ " + winterEnd;
       document.querySelector("#event-status").textContent = state;
     }
-    if ((!scheduled || state === "진행 중") && !location.hash && (!false || loadDemo(eventKey, "") !== today)) {
+    if ((!scheduled || state === "진행 중") && !location.hash && (!true || loadDemo(eventKey, "") !== today)) {
       
       eventDialog.showModal();
     }
