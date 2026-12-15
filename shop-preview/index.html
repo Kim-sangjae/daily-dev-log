@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:38 interaction:1582367138327306371 -->
+<!-- shop-stage:39 interaction:1582367307877982288 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -59,6 +59,17 @@
     .shop-panel [role="alert"] { color: #8d3326; }
   
     
+    .shop-extra { margin-block: 1.5rem; }
+    .shop-extra h3 { margin-block: .75rem .3rem; }
+    .shop-extra dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .9rem; }
+    .shop-extra dd { margin: 0; }
+    .shop-footer { max-width: 62rem; margin: 3rem auto 0; border-top: 1px solid #d9ded6; padding-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    #shop-menu { display: none; }
+    #product-viewer { width: min(90vw, 38rem); padding: 1.25rem; border: 1px solid #d9ded6; border-radius: .8rem; }
+    #product-viewer::backdrop { background: #14251edd; }
+    
+    
+  
   </style>
 </head>
 <body>
@@ -112,7 +123,14 @@
       <div><h2 id="detail-title-0">린넨 토트백</h2><p>가벼운 외출과 장보기에 어울리는 넉넉한 직물 가방.</p><p>24,000원</p>
       <p>내추럴 재고 있음</p><label>옵션 <select data-option><option value="available">내추럴</option><option value="sold-out">차콜 (품절)</option></select></label><p data-stock role="status"></p>
       <form data-add-detail="0"><label>수량 <input name="quantity" type="number" min="1" max="99" value="1" required></label><button>장바구니에 담기</button><p data-added role="status"></p><a href="#cart-title">장바구니 보기</a></form>
-      
+      <div class="shop-extra">
+    <h3>상품 정보</h3><dl><dt>소재</dt><dd>리넨 혼방</dd><dt>크기·용량</dt><dd>36 × 40cm</dd></dl>
+    
+    
+    
+    
+    
+  </div>
       </div></div></section><section class="shop-panel" id="detail-1" aria-labelledby="detail-title-1">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
       <div><div class="detail-image"><img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540"></div>
@@ -120,7 +138,14 @@
       <div><h2 id="detail-title-1">세라믹 머그</h2><p>매일 사용하는 손잡이 달린 세라믹 컵.</p><p>18,000원</p>
       <p>화이트 재고 있음</p><label>옵션 <select data-option><option value="available">화이트</option><option value="sold-out">세이지 (품절)</option></select></label><p data-stock role="status"></p>
       <form data-add-detail="1"><label>수량 <input name="quantity" type="number" min="1" max="99" value="1" required></label><button>장바구니에 담기</button><p data-added role="status"></p><a href="#cart-title">장바구니 보기</a></form>
-      
+      <div class="shop-extra">
+    <h3>상품 정보</h3><dl><dt>소재</dt><dd>세라믹</dd><dt>크기·용량</dt><dd>320mL</dd></dl>
+    
+    
+    
+    
+    
+  </div>
       </div></div></section><section class="shop-panel" id="detail-2" aria-labelledby="detail-title-2">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
       <div><div class="detail-image"><div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div></div>
@@ -128,7 +153,14 @@
       <div><h2 id="detail-title-2">포켓 노트</h2><p>가방에 넣어 다니기 좋은 작은 무선 노트.</p><p>6,000원</p>
       <p>포레스트 재고 있음</p><label>옵션 <select data-option><option value="available">포레스트</option><option value="sold-out">샌드 (품절)</option></select></label><p data-stock role="status"></p>
       <form data-add-detail="2"><label>수량 <input name="quantity" type="number" min="1" max="99" value="1" required></label><button>장바구니에 담기</button><p data-added role="status"></p><a href="#cart-title">장바구니 보기</a></form>
-      
+      <div class="shop-extra">
+    <h3>상품 정보</h3><dl><dt>소재</dt><dd>종이</dd><dt>크기·용량</dt><dd>9 × 14cm</dd></dl>
+    
+    
+    
+    
+    
+  </div>
       </div></div></section>
     <section class="shop-panel" id="login" aria-labelledby="login-title"><h2 id="login-title">샘플 로그인</h2>
       <p>체험 코드 <strong>demo</strong></p><form id="demo-login">
@@ -184,6 +216,10 @@
       <button value="today">오늘 하루 닫기</button></form></dialog>
   
     
+    
+    
+    
+  
   </main>
   <script>
     const search = document.querySelector("#search");
@@ -683,6 +719,11 @@
   
   
     
+    
+    
+    
+    
+  
   </script>
 </body>
 </html>
