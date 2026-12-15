@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:36 interaction:1582367101081878601 -->
+<!-- shop-stage:37 interaction:1582367120036204749 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -177,7 +177,7 @@
       </section>
     <section class="shop-panel" id="events" aria-labelledby="events-title"><h2 id="events-title">겨울의 일상</h2>
       <p>따뜻한 한 잔과 함께 쓰는 겨울 생활용품을 모았어요.</p>
-      <a href="#catalog">상품 둘러보기</a></section>
+      <p id="event-dates"></p><p id="event-status"></p><a href="#catalog">상품 둘러보기</a></section>
       <dialog id="event-dialog" aria-labelledby="event-dialog-title"><h2 id="event-dialog-title">겨울의 일상</h2>
       <p>겨울 생활용품을 만나보세요.</p><a id="event-link" href="#events">행사 안내</a>
       <form method="dialog"><button>닫기</button>
@@ -653,7 +653,7 @@
     const eventDialog = document.querySelector("#event-dialog");
     const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
     const eventKey = "daily-dev-log:shop-event-hidden";
-    const scheduled = false;
+    const scheduled = true;
     const year = Number(today.slice(0,4));
     const month = Number(today.slice(5,7));
     const winterStart = (month < 3 ? year - 1 : year) + "-12-01";
