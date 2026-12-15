@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:37 interaction:1582367120036204749 -->
+<!-- shop-stage:38 interaction:1582367138327306371 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -70,7 +70,7 @@
     <a href="#events">이벤트</a></nav></header>
   <main id="home">
     <section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>
-    
+    <section class="hero" data-banner hidden><h2>겨울의 일상</h2><p>겨울에 어울리는 생활용품 모음</p><a href="#events">행사 안내</a></section><div aria-label="배너 전환"><button type="button" data-banner-turn="-1">이전 배너</button><button type="button" data-banner-turn="1">다음 배너</button></div>
     <section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>
     <section id="catalog" aria-label="전체 상품">
     <label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
@@ -672,6 +672,14 @@
     });
     document.querySelector("#event-link").addEventListener("click", () => eventDialog.close());
     
+    const banners = [...document.querySelectorAll("[data-banner]")];
+    let selectedBanner = 0;
+    for (const button of document.querySelectorAll("[data-banner-turn]")) {
+      button.addEventListener("click", () => {
+        selectedBanner = (selectedBanner + Number(button.dataset.bannerTurn) + banners.length) % banners.length;
+        banners.forEach((banner, index) => { banner.hidden = index !== selectedBanner; });
+      });
+    }
   
   
     
