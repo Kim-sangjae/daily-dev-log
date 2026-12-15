@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:34 interaction:1582367050876059688 -->
+<!-- shop-stage:35 interaction:1582367076272705629 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -67,7 +67,7 @@
     <a href="#account">마이페이지</a>
     <a href="#notices">공지</a>
     <a href="#inquiries">문의</a>
-    </nav></header>
+    <a href="#events">이벤트</a></nav></header>
   <main id="home">
     <section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>
     
@@ -175,7 +175,13 @@
       
       <button type="button" id="operator-mode" hidden aria-pressed="false">운영자 체험</button>
       </section>
-    
+    <section class="shop-panel" id="events" aria-labelledby="events-title"><h2 id="events-title">겨울의 일상</h2>
+      <p>따뜻한 한 잔과 함께 쓰는 겨울 생활용품을 모았어요.</p>
+      <a href="#catalog">상품 둘러보기</a></section>
+      <dialog id="event-dialog" aria-labelledby="event-dialog-title"><h2 id="event-dialog-title">겨울의 일상</h2>
+      <p>겨울 생활용품을 만나보세요.</p><a id="event-link" href="#events">행사 안내</a>
+      <form method="dialog"><button>닫기</button>
+      </form></dialog>
   
     
   </main>
@@ -644,6 +650,29 @@
     renderInquiries();
   
     
+    const eventDialog = document.querySelector("#event-dialog");
+    const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    const eventKey = "daily-dev-log:shop-event-hidden";
+    const scheduled = false;
+    const year = Number(today.slice(0,4));
+    const month = Number(today.slice(5,7));
+    const winterStart = (month < 3 ? year - 1 : year) + "-12-01";
+    const winterEnd = (month < 3 ? year : year + 1) + "-02-28";
+    const state = today < winterStart ? "예정" : today > winterEnd ? "종료" : "진행 중";
+    if (scheduled) {
+      document.querySelector("#event-dates").textContent = winterStart + " ~ " + winterEnd;
+      document.querySelector("#event-status").textContent = state;
+    }
+    if ((!scheduled || state === "진행 중") && !location.hash && (!false || loadDemo(eventKey, "") !== today)) {
+      
+      eventDialog.showModal();
+    }
+    eventDialog.addEventListener("close", () => {
+      if (eventDialog.returnValue === "today") saveDemo(eventKey, today);
+    });
+    document.querySelector("#event-link").addEventListener("click", () => eventDialog.close());
+    
+  
   
     
   </script>
