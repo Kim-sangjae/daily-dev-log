@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:41 interaction:1582708077730209942 -->
+<!-- shop-stage:42 interaction:1582708097825378384 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -113,7 +113,7 @@
       </li>
     </ul>
     </section>
-    
+    <section aria-labelledby="recent-title"><h2 id="recent-title">최근 본 상품</h2><p id="recent-empty">최근 본 상품이 없어요.</p><ul id="recent-list"></ul><button id="recent-clear" type="button">최근 본 상품 지우기</button></section>
     <section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul><p id="cart-total"></p><a href="#checkout">주문서 보기</a></section>
     
     <section class="shop-panel" id="detail-0" aria-labelledby="detail-title-0">
@@ -720,6 +720,82 @@
   
     
     
+    const visitedKey = "daily-dev-log:shop-recent";
+    const wishKey = "daily-dev-log:shop-wishlist";
+    function loadProductIds(key) {
+      const stored = loadDemo(key, []);
+      return Array.isArray(stored) ? stored.filter(index => Number.isInteger(index) && products[index]) : [];
+    }
+    let visited = loadProductIds(visitedKey);
+    let wished = loadProductIds(wishKey);
+    function productLink(index) {
+      const link = document.createElement("a");
+      link.href = "#detail-" + index;
+      link.textContent = products[index].name;
+      return link;
+    }
+    function renderRecent() {
+      const list = document.querySelector("#recent-list");
+      list.replaceChildren();
+      document.querySelector("#recent-empty").hidden = visited.length > 0;
+      for (const index of visited) {
+        const row = document.createElement("li");
+        row.append(productLink(index));
+        list.append(row);
+      }
+    }
+    document.querySelector("#recent-clear").addEventListener("click", () => {
+      visited = [];
+      saveDemo(visitedKey, visited);
+      renderRecent();
+    });
+    function toggleWishlist(index) {
+      wished = wished.includes(index) ? wished.filter(value => value !== index) : [...wished, index];
+      saveDemo(wishKey, wished);
+      renderWishlist();
+    }
+    function renderWishlist() {
+      for (const button of document.querySelectorAll("[data-wish]")) {
+        const active = wished.includes(Number(button.dataset.wish));
+        button.setAttribute("aria-pressed", String(active));
+        button.textContent = active ? "찜 해제" : "찜하기";
+      }
+      const list = document.querySelector("#wish-list");
+      if (!list) return;
+      list.replaceChildren();
+      document.querySelector("#wish-empty").hidden = wished.length > 0;
+      for (const index of wished) {
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = "찜 해제";
+        button.setAttribute("aria-label", products[index].name + " 찜 해제");
+        button.addEventListener("click", () => toggleWishlist(index));
+        row.append(productLink(index), button);
+        list.append(row);
+      }
+    }
+    for (const button of document.querySelectorAll("[data-wish]")) {
+      button.addEventListener("click", () => toggleWishlist(Number(button.dataset.wish)));
+    }
+    function syncProductLocation() {
+      const hash = location.hash.slice(1);
+      const match = /^detail-(\d+)$/.exec(hash);
+      const index = match ? Number(match[1]) : -1;
+      const product = products[index];
+      if (product) {
+        visited = [index, ...visited.filter(value => value !== index)].slice(0, 3);
+        saveDemo(visitedKey, visited);
+      }
+      
+      
+      
+      renderRecent();
+    }
+    window.addEventListener("hashchange", syncProductLocation);
+    syncProductLocation();
+    renderWishlist();
+  
     
     
     
