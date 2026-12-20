@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:52 interaction:1584141883058294794 -->
+<!-- shop-stage:53 interaction:1584141914825949295 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -169,7 +169,7 @@
     <section class="shop-panel" id="account" aria-labelledby="account-title"><h2 id="account-title">마이페이지</h2>
       <p id="account-signed-out"><a href="#login">샘플 로그인</a> 후 이용할 수 있어요.</p>
       <div id="account-signed-in" hidden><p>샘플 고객님, 반가워요.</p>
-      <h3>체험 주문 내역</h3><p id="order-empty">아직 체험 주문이 없어요.</p><ul id="order-history"></ul>
+      <h3>체험 주문 내역</h3><label>주문 상태 <select id="order-filter"><option value="">전체</option><option value="placed">접수</option><option value="cancel-requested">취소 요청</option></select></label><p id="order-empty">아직 체험 주문이 없어요.</p><ul id="order-history"></ul>
       
     <h3>찜한 상품</h3><p id="wish-empty">찜한 상품이 없어요.</p><ul id="wish-list"></ul>
     <h3>체험 배송지</h3><ul><li>샘플 주소 · 서울</li><li>샘플 주소 · 부산</li></ul>
@@ -431,7 +431,7 @@
       empty.textContent = orderFilter?.value ? "해당 상태의 주문이 없어요." : "아직 체험 주문이 없어요.";
       for (const order of displayed) {
         const item = document.createElement("li");
-        item.textContent = order.id + " · " + won.format(order.total) + "원" + (false ? " · " + (order.status === "cancel-requested" ? "취소 요청" : "접수") : "");
+        item.textContent = order.id + " · " + won.format(order.total) + "원" + (true ? " · " + (order.status === "cancel-requested" ? "취소 요청" : "접수") : "");
         if (true) {
           const details = document.createElement("details");
           const summary = document.createElement("summary");
