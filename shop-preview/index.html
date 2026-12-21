@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:53 interaction:1584141914825949295 -->
+<!-- shop-stage:54 interaction:1584592502487519323 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -445,7 +445,7 @@
           const shipping = document.createElement("p");
           shipping.textContent = order.address + " · 배송비 " + won.format(order.shipping) + "원 · " + order.method;
           details.append(shipping);
-          if (false && order.status !== "cancel-requested") {
+          if (true && order.status !== "cancel-requested") {
             const cancel = document.createElement("button");
             cancel.type = "button";
             cancel.textContent = "모의 취소 요청";
