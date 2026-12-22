@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:57 interaction:1584933895269515507 -->
+<!-- shop-stage:58 interaction:1584933922041766030 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -67,13 +67,17 @@
     #shop-menu { display: none; }
     #product-viewer { width: min(90vw, 38rem); padding: 1.25rem; border: 1px solid #d9ded6; border-radius: .8rem; }
     #product-viewer::backdrop { background: #14251edd; }
-    
+    @media (max-width: 600px) {
+      #shop-menu { display: inline-block; }
+      .store-header nav { flex: 0 0 100%; padding-block: .5rem; }
+      .store-header nav[data-collapsed] { display: none; }
+    }
     
   
   </style>
 </head>
 <body>
-  <header class="store-header"><a class="wordmark" href="#home">일상의 물건</a><nav id="shop-navigation"  aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니 <span id="nav-cart-count">0</span></a>
+  <header class="store-header"><a class="wordmark" href="#home">일상의 물건</a><button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button><nav id="shop-navigation" data-collapsed aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니 <span id="nav-cart-count">0</span></a>
     <a href="#login">샘플 로그인</a>
     <a href="#account">마이페이지</a>
     <a href="#notices">공지</a>
@@ -818,6 +822,20 @@
     renderWishlist();
   
     
+    const menu = document.querySelector("#shop-menu");
+    const navigation = document.querySelector("#shop-navigation");
+    function toggleNavigation(open) {
+      navigation.toggleAttribute("data-collapsed", !open);
+      menu.setAttribute("aria-expanded", String(open));
+    }
+    menu.addEventListener("click", () => toggleNavigation(menu.getAttribute("aria-expanded") !== "true"));
+    navigation.addEventListener("click", event => { if (event.target.closest("a")) toggleNavigation(false); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        toggleNavigation(false);
+        menu.focus();
+      }
+    });
     
     
   
