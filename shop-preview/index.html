@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:58 interaction:1584933922041766030 -->
+<!-- shop-stage:59 interaction:1584933943579377734 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -132,7 +132,7 @@
     <details><summary>배송·교환 안내</summary><p>체험 주문에는 배송과 교환이 발생하지 않습니다.</p></details>
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-1">세라믹 머그</a></li><li><a href="#detail-2">포켓 노트</a></li></ul>
     <button type="button" data-wish="0" aria-pressed="false">찜하기</button>
-    
+    <button type="button" data-view-image="0">큰 이미지 열기</button>
     
   </div>
       </div></div></section><section class="shop-panel" id="detail-1" aria-labelledby="detail-title-1">
@@ -147,7 +147,7 @@
     <details><summary>배송·교환 안내</summary><p>체험 주문에는 배송과 교환이 발생하지 않습니다.</p></details>
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-0">린넨 토트백</a></li><li><a href="#detail-2">포켓 노트</a></li></ul>
     <button type="button" data-wish="1" aria-pressed="false">찜하기</button>
-    
+    <button type="button" data-view-image="1">큰 이미지 열기</button>
     
   </div>
       </div></div></section><section class="shop-panel" id="detail-2" aria-labelledby="detail-title-2">
@@ -162,7 +162,7 @@
     <details><summary>배송·교환 안내</summary><p>체험 주문에는 배송과 교환이 발생하지 않습니다.</p></details>
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-0">린넨 토트백</a></li><li><a href="#detail-1">세라믹 머그</a></li></ul>
     <button type="button" data-wish="2" aria-pressed="false">찜하기</button>
-    
+    <button type="button" data-view-image="2">큰 이미지 열기</button>
     
   </div>
       </div></div></section>
@@ -223,7 +223,7 @@
   
     
     <footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>
-    
+    <dialog id="product-viewer" aria-label="상품 이미지"><div id="viewer-image"></div><form method="dialog"><button>닫기</button></form></dialog>
     
   
   </main>
@@ -837,6 +837,14 @@
       }
     });
     
+    const viewer = document.querySelector("#product-viewer");
+    for (const button of document.querySelectorAll("[data-view-image]")) {
+      button.addEventListener("click", () => {
+        const image = button.closest(".shop-panel").querySelector(".detail-image > *").cloneNode(true);
+        document.querySelector("#viewer-image").replaceChildren(image);
+        viewer.showModal();
+      });
+    }
     
   
   </script>
