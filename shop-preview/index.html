@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:61 interaction:1585305478458507374 -->
+<!-- shop-stage:62 interaction:1585305501900738700 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -72,7 +72,10 @@
       .store-header nav { flex: 0 0 100%; padding-block: .5rem; }
       .store-header nav[data-collapsed] { display: none; }
     }
-    
+    @media (max-width: 600px) {
+      #checkout-total { position: sticky; bottom: 0; z-index: 1; background: #e4ebe2; padding: .7rem; border-radius: .35rem; font-weight: 700; }
+      #checkout-form button { min-height: 2.75rem; width: 100%; }
+    }
   
   </style>
 </head>
