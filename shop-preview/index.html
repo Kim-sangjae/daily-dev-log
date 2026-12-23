@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:62 interaction:1585305501900738700 -->
+<!-- shop-stage:63 interaction:1585305530778521743 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -136,7 +136,7 @@
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-1">세라믹 머그</a></li><li><a href="#detail-2">포켓 노트</a></li></ul>
     <button type="button" data-wish="0" aria-pressed="false">찜하기</button>
     <button type="button" data-view-image="0">큰 이미지 열기</button>
-    
+    <button type="button" data-share>상품 주소 복사</button><p data-share-status role="status"></p>
   </div>
       </div></div></section><section class="shop-panel" id="detail-1" aria-labelledby="detail-title-1">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
@@ -151,7 +151,7 @@
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-0">린넨 토트백</a></li><li><a href="#detail-2">포켓 노트</a></li></ul>
     <button type="button" data-wish="1" aria-pressed="false">찜하기</button>
     <button type="button" data-view-image="1">큰 이미지 열기</button>
-    
+    <button type="button" data-share>상품 주소 복사</button><p data-share-status role="status"></p>
   </div>
       </div></div></section><section class="shop-panel" id="detail-2" aria-labelledby="detail-title-2">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
@@ -166,7 +166,7 @@
     <h3>함께 보는 상품</h3><ul><li><a href="#detail-0">린넨 토트백</a></li><li><a href="#detail-1">세라믹 머그</a></li></ul>
     <button type="button" data-wish="2" aria-pressed="false">찜하기</button>
     <button type="button" data-view-image="2">큰 이미지 열기</button>
-    
+    <button type="button" data-share>상품 주소 복사</button><p data-share-status role="status"></p>
   </div>
       </div></div></section>
     <section class="shop-panel" id="login" aria-labelledby="login-title"><h2 id="login-title">샘플 로그인</h2>
@@ -815,7 +815,7 @@
         visited = [index, ...visited.filter(value => value !== index)].slice(0, 3);
         saveDemo(visitedKey, visited);
       }
-      
+      document.title = product ? product.name + " · 일상의 물건" : "일상의 물건";
       
       
       renderRecent();
@@ -849,6 +849,14 @@
       });
     }
     
+    for (const button of document.querySelectorAll("[data-share]")) {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          button.nextElementSibling.textContent = "상품 주소를 복사했어요.";
+        } catch { button.nextElementSibling.textContent = location.href; }
+      });
+    }
   
   </script>
 </body>
