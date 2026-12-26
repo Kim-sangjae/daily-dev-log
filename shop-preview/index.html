@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:64 interaction:1586216462056431686 -->
+<!-- shop-stage:65 interaction:1586216483942301889 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -572,7 +572,7 @@
     });
     orderButton?.addEventListener("click", () => {
       if (!confirmed || !signedIn) return;
-      if (false && (confirmed.address !== checkout.elements.address.value || confirmed.method !== checkout.elements.method.value)) {
+      if (true && (confirmed.address !== checkout.elements.address.value || confirmed.method !== checkout.elements.method.value)) {
         resetConfirmation();
         checkoutMessage.textContent = "입력값이 변경됐어요. 주문 확인부터 다시 진행해 주세요.";
         return;
