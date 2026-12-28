@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:65 interaction:1586216483942301889 -->
+<!-- shop-stage:66 interaction:1587148986958217286 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -728,7 +728,7 @@
       document.querySelector("#event-status").textContent = state;
     }
     if ((!scheduled || state === "진행 중") && !location.hash && (!true || loadDemo(eventKey, "") !== today)) {
-      
+      eventDialog.returnValue = "";
       eventDialog.showModal();
     }
     eventDialog.addEventListener("close", () => {
@@ -822,6 +822,10 @@
       missing.style.display = hash && (!document.getElementById(hash) || oldMissing) ? "block" : "";
       
       
+      if (/^(notices|notice-\d+|inquiries|events)$/.test(hash)) {
+        const title = document.getElementById(hash)?.querySelector("h2");
+        if (title) { title.tabIndex = -1; title.focus(); }
+      }
       renderRecent();
     }
     window.addEventListener("hashchange", syncProductLocation);
