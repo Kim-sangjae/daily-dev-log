@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:71 interaction:1587400292776026122 -->
+<!-- shop-stage:72 interaction:1587401649373192315 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -141,6 +141,16 @@
       #products button { opacity: 0; }
       #products li:hover button, #products li:focus-within button { opacity: 1; }
     }
+  
+    #catalog { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
+    #catalog > #products, #catalog > #no-results { width: 100%; }
+    label[for="search"] { font-size: .75rem; color: #999; }
+    #search { width: 11rem; border: 0; border-bottom: 1px solid #ddd; padding: .3rem 0; }
+    .catalog-controls { margin: 0 0 0 auto; font-size: .8rem; }
+    .catalog-controls label { margin-left: .5rem; color: #999; }
+    .catalog-controls select { border: 0; padding-block: .3rem; }
+    #filter-reset { margin: 0; padding: 0 .25rem; background: none; color: #999; border: 0; font-size: .75rem; }
+    #products { margin-top: 1.5rem; }
   
   </style>
 </head>
