@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:69 interaction:1587397158267658424 -->
+<!-- shop-stage:70 interaction:1587398391606935572 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -112,6 +112,20 @@
     [data-banner-turn] { background: none; color: #999; border: 0; margin-top: .5rem; font-size: .75rem; }
     .featured { display: none; }
   
+    .product-art { overflow: hidden; aspect-ratio: 1; background: #f1f1f1; }
+    .product-art svg { display: block; width: 100%; height: 100%; }
+  
+    .hero[data-banner] { height: 26rem; min-height: 0; overflow: hidden; }
+    section.hero[data-banner]:not(.hero-editorial):not([hidden]) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 6vw, 5rem); }
+    .hero-editorial { grid-template-columns: 1fr 1fr; }
+    .hero-art { min-height: 0; height: 100%; }
+    .hero-art svg { min-width: 0; max-height: 100%; }
+    @media (max-width: 760px) {
+      .hero[data-banner] { height: 33rem; }
+      .hero-editorial { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+      .hero-editorial .hero-copy { padding: 2rem; }
+    }
+  
   </style>
 </head>
 <body>
@@ -130,21 +144,21 @@
     <button type="button" id="filter-reset">검색 초기화</button></div>
     <ul id="products" aria-label="상품 목록">
       <li id="product-0">
-        <div class="product-illustration item-0" role="img" aria-label="린넨 토트백 제품 일러스트"></div>
+        <div class="product-art" role="img" aria-label="린넨 토트백 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="200" cy="404" rx="122" ry="12" fill="#000" opacity=".07"/><path d="M150 208c0-118 100-118 100 0" fill="none" stroke="#a98d68" stroke-width="13"/><path d="M98 196h204l-16 202H114z" fill="#cdb48f"/><path d="M98 196h204l-2 24H100z" fill="#b99d76"/><rect x="176" y="286" width="48" height="26" fill="#efe6d6"/></svg></div>
         <h2><a href="#detail-0">린넨 토트백</a></h2>
         <small>가방</small>
         <p>24,000원</p>
         <button type="button" data-add="0" aria-label="린넨 토트백 장바구니에 담기">담기</button>
       </li>
       <li id="product-1">
-        <img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540" loading="lazy" decoding="async">
+        <div class="product-art" role="img" aria-label="세라믹 머그 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="196" cy="390" rx="100" ry="12" fill="#000" opacity=".07"/><path d="M268 232c66-4 62 100-6 96" fill="none" stroke="#d9d3c8" stroke-width="22"/><path d="M118 196h156v150q0 40-40 40h-76q-40 0-40-40z" fill="#f4f1ea"/><ellipse cx="196" cy="196" rx="78" ry="16" fill="#d9d3c8"/><ellipse cx="196" cy="199" rx="66" ry="10" fill="#5b4231"/></svg></div>
         <h2><a href="#detail-1">세라믹 머그</a></h2>
         <small>주방</small>
         <p>18,000원</p>
         <button type="button" data-add="1" aria-label="세라믹 머그 장바구니에 담기">담기</button>
       </li>
       <li id="product-2">
-        <div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div>
+        <div class="product-art" role="img" aria-label="포켓 노트 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="206" cy="408" rx="100" ry="12" fill="#000" opacity=".07"/><g transform="rotate(6 200 260)"><rect x="128" y="124" width="150" height="272" rx="8" fill="#2f4438"/><rect x="128" y="124" width="18" height="272" fill="#24352c"/><rect x="250" y="124" width="8" height="272" fill="#1b2620"/><rect x="172" y="180" width="60" height="3" fill="#c9ad78"/></g></svg></div>
         <h2><a href="#detail-2">포켓 노트</a></h2>
         <small>문구</small>
         <p>6,000원</p>
@@ -157,7 +171,7 @@
     
     <section class="shop-panel" id="detail-0" aria-labelledby="detail-title-0">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
-      <div><div class="detail-image"><div class="product-illustration item-0" role="img" aria-label="린넨 토트백 제품 일러스트"></div></div>
+      <div><div class="detail-image"><div class="product-art" role="img" aria-label="린넨 토트백 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="200" cy="404" rx="122" ry="12" fill="#000" opacity=".07"/><path d="M150 208c0-118 100-118 100 0" fill="none" stroke="#a98d68" stroke-width="13"/><path d="M98 196h204l-16 202H114z" fill="#cdb48f"/><path d="M98 196h204l-2 24H100z" fill="#b99d76"/><rect x="176" y="286" width="48" height="26" fill="#efe6d6"/></svg></div></div>
       <button type="button" data-zoom-image aria-pressed="false">확대 보기</button></div>
       <div><h2 id="detail-title-0">린넨 토트백</h2><p>가벼운 외출과 장보기에 어울리는 넉넉한 직물 가방.</p><p>24,000원</p>
       <p>내추럴 재고 있음</p><label>옵션 <select data-option><option value="available">내추럴</option><option value="sold-out">차콜 (품절)</option><option value="alternate">오트</option></select></label><p data-stock role="status"></p>
@@ -172,7 +186,7 @@
   </div>
       </div></div></section><section class="shop-panel" id="detail-1" aria-labelledby="detail-title-1">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
-      <div><div class="detail-image"><img class="product-photo" src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540" loading="lazy" decoding="async"></div>
+      <div><div class="detail-image"><div class="product-art" role="img" aria-label="세라믹 머그 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="196" cy="390" rx="100" ry="12" fill="#000" opacity=".07"/><path d="M268 232c66-4 62 100-6 96" fill="none" stroke="#d9d3c8" stroke-width="22"/><path d="M118 196h156v150q0 40-40 40h-76q-40 0-40-40z" fill="#f4f1ea"/><ellipse cx="196" cy="196" rx="78" ry="16" fill="#d9d3c8"/><ellipse cx="196" cy="199" rx="66" ry="10" fill="#5b4231"/></svg></div></div>
       <button type="button" data-zoom-image aria-pressed="false">확대 보기</button></div>
       <div><h2 id="detail-title-1">세라믹 머그</h2><p>매일 사용하는 손잡이 달린 세라믹 컵.</p><p>18,000원</p>
       <p>화이트 재고 있음</p><label>옵션 <select data-option><option value="available">화이트</option><option value="sold-out">세이지 (품절)</option><option value="alternate">아이보리</option></select></label><p data-stock role="status"></p>
@@ -187,7 +201,7 @@
   </div>
       </div></div></section><section class="shop-panel" id="detail-2" aria-labelledby="detail-title-2">
       <a href="#catalog">상품 목록</a><div class="detail-grid">
-      <div><div class="detail-image"><div class="product-illustration item-2" role="img" aria-label="포켓 노트 제품 일러스트"></div></div>
+      <div><div class="detail-image"><div class="product-art" role="img" aria-label="포켓 노트 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true"><ellipse cx="206" cy="408" rx="100" ry="12" fill="#000" opacity=".07"/><g transform="rotate(6 200 260)"><rect x="128" y="124" width="150" height="272" rx="8" fill="#2f4438"/><rect x="128" y="124" width="18" height="272" fill="#24352c"/><rect x="250" y="124" width="8" height="272" fill="#1b2620"/><rect x="172" y="180" width="60" height="3" fill="#c9ad78"/></g></svg></div></div>
       <button type="button" data-zoom-image aria-pressed="false">확대 보기</button></div>
       <div><h2 id="detail-title-2">포켓 노트</h2><p>가방에 넣어 다니기 좋은 작은 무선 노트.</p><p>6,000원</p>
       <p>포레스트 재고 있음</p><label>옵션 <select data-option><option value="available">포레스트</option><option value="sold-out">샌드 (품절)</option><option value="alternate">오프화이트</option></select></label><p data-stock role="status"></p>
