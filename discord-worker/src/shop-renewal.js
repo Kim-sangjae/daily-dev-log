@@ -1,13 +1,13 @@
 // 67단계부터의 화면 리뉴얼. 모든 변경은 stage 조건 안에서만 적용된다.
 export const renewalStages = [
   ["디자인 기본", "style: introduce a refined design system", "글꼴 크기·색·버튼·입력창의 기본 디자인을 차분한 흑백 톤으로 다시 잡았다.", "버튼과 입력창의 모양이 모든 화면에서 같은지 확인한다."],
-  ["헤더", "style: redesign the storefront header", "안내 띠와 상단에 고정되는 헤더, 정돈된 메뉴를 추가했다.", "스크롤해도 메뉴가 따라오는지 확인한다."],
+  ["헤더", "style: redesign the storefront header", "로고를 가운데 두고 아이콘과 분류 메뉴를 나눈 상단 구성으로 바꿨다.", "가방·주방·문구 메뉴와 검색·계정·장바구니 아이콘을 눌러 본다."],
   ["메인 비주얼", "style: build an editorial hero", "메인 배너를 문구와 상품 그림이 함께 보이는 화보형 구성으로 바꿨다.", "배너를 앞뒤로 넘겨 본다."],
   ["상품 이미지", "style: unify product artwork", "상품 그림을 같은 조명과 비율의 일러스트로 통일했다.", "목록과 상세 화면의 상품 그림을 비교한다."],
-  ["상품 카드", "style: restyle the product grid", "테두리 없는 세로형 카드와 여백 중심의 상품 목록으로 바꿨다.", "휴대폰 너비에서 두 줄로 보이는지 확인한다."],
+  ["상품 진열", "style: showcase new arrivals", "NEW ARRIVALS 제목과 큰 정사각형 상품 칸으로 진열을 바꿨다.", "상품 칸에 마우스를 올려 담기 버튼을 확인한다."],
   ["필터 바", "style: tidy catalog filters", "검색·분류·정렬을 한 줄의 도구 막대로 정리했다.", "검색과 분류를 함께 바꿔 본다."],
   ["상품 추가", "feat: expand the catalog to eight products", "가방·주방·문구 상품 5개를 추가해 8개로 늘렸다.", "새 상품을 상세 화면에서 담고 주문서를 확인한다."],
-  ["화면 전환", "feat: open shop pages as separate views", "상세·로그인·공지 화면이 메인 대신 단독으로 열리게 했다.", "상품을 눌러 상세만 보이는지 확인하고 홈으로 돌아온다."],
+  ["화면 분리", "feat: open shop pages as separate views", "장바구니·상세·로그인·공지 화면을 메인에서 분리하고 담기 알림을 추가했다.", "장바구니 아이콘을 눌러 장바구니만 보이는지 확인하고 홈으로 돌아온다."],
   ["상세 화면", "style: redesign product details", "상품 상세를 큰 이미지와 구매 정보의 두 단 구성으로 다듬었다.", "옵션과 수량을 골라 담는다."],
   ["장바구니", "style: redesign the cart", "장바구니를 구분선 목록과 합계 중심으로 정리했다.", "수량을 바꾸고 삭제를 취소한다."],
   ["주문과 계정", "style: polish account and checkout forms", "로그인·마이페이지·주문서의 입력 화면을 정돈했다.", "샘플 로그인 후 모의 주문을 완료한다."],
@@ -33,14 +33,52 @@ const artwork = [
   `${shadow(204, 366, 140)}<ellipse cx="200" cy="276" rx="148" ry="90" fill="#b9ac97"/><ellipse cx="200" cy="268" rx="148" ry="88" fill="#d8ccb6"/><ellipse cx="200" cy="270" rx="106" ry="60" fill="#cdbfa7"/><g fill="#8d8170"><circle cx="150" cy="255" r="3"/><circle cx="232" cy="292" r="2"/><circle cx="256" cy="246" r="3"/><circle cx="188" cy="310" r="2"/><circle cx="110" cy="280" r="2"/></g>`,
   `${shadow(214, 402, 96)}<g transform="rotate(34 200 260)"><rect x="188" y="100" width="24" height="270" rx="5" fill="#b8975a"/><rect x="194" y="100" width="6" height="270" fill="#d9bd83"/><path d="M188 370h24l-12 38z" fill="#77705f"/><rect x="212" y="120" width="7" height="92" rx="3" fill="#8f7444"/></g>`,
 ];
-const tones = ["#eee9e0", "#e7e5e1", "#e4e7e2", "#e9e7e3", "#efede8", "#e5e8e9", "#ebe7e0", "#e8e6e1"];
 
 export function productArt(product, index) {
-  return `<div class="product-art" style="background:${tones[index]}" role="img" aria-label="${product.name} 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true">${artwork[index]}</svg></div>`;
+  return `<div class="product-art" role="img" aria-label="${product.name} 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true">${artwork[index]}</svg></div>`;
 }
 
-export function announcementBar(stage) {
-  return stage >= 68 ? '<p class="announce">5만 원 이상 무료배송 · 결제와 배송이 없는 체험용 스토어</p>' : "";
+export function storeHeader() {
+  return `<header class="store-header"><button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="wordmark" href="#home">일상의 물건</a>
+    <div class="header-icons"><a href="#account" aria-label="마이페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a><a href="#catalog" data-focus-search aria-label="상품 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></a><a href="#cart-title" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/></svg><span id="nav-cart-count">0</span></a></div>
+    <nav id="shop-navigation" data-collapsed aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog" data-category="">전체 상품</a><a href="#catalog" data-category="가방">가방</a><a href="#catalog" data-category="주방">주방</a><a href="#catalog" data-category="문구">문구</a><a href="#events">이벤트</a><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#login">샘플 로그인</a></nav></header>`;
+}
+
+export function sectionTitle(stage) {
+  return stage >= 71 ? '<div class="section-title"><h2>NEW ARRIVALS</h2><p>이번 시즌 새로 들인 생활의 물건</p></div>' : "";
+}
+
+export function toast(stage) {
+  return stage >= 74 ? '<p id="cart-toast" role="status"></p>' : "";
+}
+
+export function renewalScript(stage) {
+  return `${stage >= 68 ? `
+    for (const link of document.querySelectorAll("[data-category]")) {
+      link.addEventListener("click", () => {
+        search.value = "";
+        category.value = link.dataset.category;
+        filterCatalog();
+      });
+    }
+    document.querySelector("[data-focus-search]").addEventListener("click", event => {
+      event.preventDefault();
+      location.hash = "catalog";
+      setTimeout(() => search.focus(), 0);
+    });` : ""}${stage >= 74 ? `
+    window.addEventListener("hashchange", () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.matches(".shop-panel, #cart-title")) window.scrollTo(0, 0);
+    });
+    const cartToast = document.querySelector("#cart-toast");
+    let toastTimer;
+    for (const button of document.querySelectorAll("#products [data-add]")) {
+      button.addEventListener("click", () => {
+        cartToast.textContent = products[Number(button.dataset.add)].name + " · 장바구니에 담았어요";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { cartToast.textContent = ""; }, 2500);
+      });
+    }` : ""}`;
 }
 
 export function editorialHero() {
@@ -71,52 +109,68 @@ const rules = [
   `],
   [68, `
     body { padding-top: 0; }
-    .announce { margin: 0 -1.25rem; padding: .5rem; background: #161616; color: #fff; text-align: center; font-size: .75rem; }
-    .store-header { position: sticky; top: 0; z-index: 5; max-width: none; margin: 0 -1.25rem 1.5rem; padding: 1rem max(1.25rem, calc((100% - 80rem) / 2)); background: #fff; border-bottom: 1px solid #ececec; }
-    .wordmark { font-family: inherit; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; }
-    .shop-panel, #cart-title, #catalog, #products li { scroll-margin-top: 7rem; }
-    .store-header nav { gap: 1.5rem; font-size: .85rem; font-weight: 500; }
+    .store-header { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem 1rem; max-width: none; margin: 0 -1.25rem 1.5rem; padding: 1rem 1.25rem .8rem; background: #fff; border-bottom: 1px solid #f0f0f0; }
+    .wordmark { grid-column: 2; grid-row: 1; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.6rem; font-weight: 700; letter-spacing: -.04em; }
+    #shop-menu { grid-column: 1; grid-row: 1; justify-self: start; margin: 0; padding: 0; background: none; color: #161616; border: 0; }
+    .header-icons { grid-column: 3; grid-row: 1; justify-self: end; display: flex; gap: 1.1rem; }
+    .header-icons a { position: relative; display: block; }
+    .store-header svg { display: block; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    #nav-cart-count { position: absolute; right: -.5rem; bottom: -.35rem; min-width: 1.05rem; border-radius: 1rem; background: #161616; color: #fff; font-size: .65rem; line-height: 1.05rem; text-align: center; }
+    .store-header nav { grid-column: 1 / -1; justify-content: center; gap: .5rem 1.75rem; padding-top: .5rem; font-size: .9rem; }
+    .shop-panel, #cart-title, #catalog { scroll-margin-top: 8rem; }
   `],
   [69, `
     .hero-editorial { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: center; padding: 0; overflow: hidden; }
-    .hero { border-radius: 0; background: #efebe4; color: #161616; margin-bottom: 0; min-height: 26rem; }
-    .hero h1, .hero h2 { font-family: inherit; font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.15; font-weight: 700; letter-spacing: -.045em; }
+    .hero { border-radius: 0; background: #f2f2f2; color: #161616; margin-bottom: 0; min-height: 24rem; }
+    .hero h1, .hero h2 { font-family: inherit; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; font-weight: 500; letter-spacing: -.04em; }
     .hero-copy { padding: clamp(2rem, 6vw, 5rem); }
     .eyebrow { font-size: .72rem; letter-spacing: .2em; margin-bottom: 1rem; }
     .hero a { border-radius: 0; background: #161616; color: #fff; padding: .85rem 1.8rem; font-size: .85rem; }
-    .hero-art { display: flex; align-self: stretch; align-items: center; background: #e3ddd2; }
+    .hero-art { display: flex; align-self: stretch; align-items: center; background: #ebebeb; }
     .hero-art svg { width: 50%; }
-    [data-banner-turn] { background: #fff; color: #161616; border-color: #d6d6d6; margin-top: .75rem; padding: .35rem .8rem; font-size: .75rem; }
-    .featured { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; margin: 2.5rem 0; padding: 1rem 0; background: none; border: 0; border-block: 1px solid #ececec; }
-    .featured h2 { margin: 0; font-size: .85rem; }
-    .featured a { margin: 0; font-size: .85rem; }
+    div[aria-label="배너 전환"] { display: flex; justify-content: center; gap: .25rem; }
+    [data-banner-turn] { background: none; color: #999; border: 0; margin-top: .5rem; font-size: .75rem; }
+    .featured { display: none; }
   `],
   [70, `
-    .product-art { overflow: hidden; aspect-ratio: 4 / 5; }
+    .product-art { overflow: hidden; aspect-ratio: 1; background: #f1f1f1; }
     .product-art svg { display: block; width: 100%; height: 100%; }
   `],
   [71, `
-    #products { grid-template-columns: repeat(auto-fill, minmax(min(46%, 15rem), 1fr)); gap: 2.5rem 1rem; }
+    .section-title { width: 100%; text-align: center; margin: 5rem 0 2.5rem; }
+    .section-title h2 { margin: 0 0 .5rem; font-size: 1.6rem; font-weight: 400; }
+    .section-title p { color: #999; }
+    #products { grid-template-columns: repeat(auto-fill, minmax(min(46%, 17rem), 1fr)); gap: 3.5rem clamp(.75rem, 3vw, 2.5rem); }
     #products li { display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: 0; border-radius: 0; background: none; }
     #products li > :first-child { width: 100%; border-radius: 0; }
-    #products h2 { margin: .8rem 0 .15rem; font-size: .9rem; font-weight: 500; }
-    #products small { order: -1; position: absolute; margin: .6rem; font-size: .7rem; }
-    #products li { position: relative; }
-    #products li p { font-weight: 700; }
-    #products button { width: 100%; margin: .6rem 0 0; background: #fff; color: #161616; border-color: #d6d6d6; }
+    #products h2 { margin: 1rem 0 .3rem; font-size: .95rem; font-weight: 700; }
+    #products small { display: none; }
+    #products li p { color: #333; }
+    #products button { width: 100%; margin: .75rem 0 0; background: #fff; color: #161616; border-color: #ddd; }
     #products button:hover { background: #161616; color: #fff; opacity: 1; }
+    @media (hover: hover) {
+      #products button { opacity: 0; }
+      #products li:hover button, #products li:focus-within button { opacity: 1; }
+    }
   `],
   [72, `
-    label[for="search"] { font-size: .8rem; margin-right: .5rem; }
-    #search { min-width: min(100%, 18rem); border: 0; border-bottom: 1px solid #161616; }
-    .catalog-controls { justify-content: flex-end; margin: .5rem 0 1.5rem; padding-block: .75rem; border-block: 1px solid #ececec; font-size: .8rem; }
-    .catalog-controls label { margin-left: .75rem; }
-    .catalog-controls select { border: 0; font-weight: 600; }
-    #filter-reset { margin: 0; background: none; color: #777; border: 0; text-decoration: underline; }
+    #catalog { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
+    #catalog > #products, #catalog > #no-results { width: 100%; }
+    label[for="search"] { font-size: .75rem; color: #999; }
+    #search { width: 11rem; border: 0; border-bottom: 1px solid #ddd; padding: .3rem 0; }
+    .catalog-controls { margin: 0 0 0 auto; font-size: .8rem; }
+    .catalog-controls label { margin-left: .5rem; color: #999; }
+    .catalog-controls select { border: 0; padding-block: .3rem; }
+    #filter-reset { margin: 0; padding: 0 .25rem; background: none; color: #999; border: 0; font-size: .75rem; }
+    #products { margin-top: 1.5rem; }
   `],
   [74, `
-    main:has(> .shop-panel:target) > :not(.shop-panel:target):not(dialog):not(footer) { display: none !important; }
+    main:has(> .shop-panel:target) > :not(.shop-panel:target):not(dialog):not(footer):not(#cart-toast),
+    main:has(#cart-title:target) > :not([aria-labelledby="cart-title"]):not(dialog):not(footer):not(#cart-toast),
+    main:not(:has(#cart-title:target)) > section[aria-labelledby="cart-title"],
+    main > section[aria-labelledby="recent-title"]:has(#recent-empty:not([hidden])) { display: none !important; }
     .shop-panel { margin-block: 0; border: 0; border-radius: 0; padding: 1rem 0 3rem; }
+    #cart-toast:not(:empty) { position: fixed; z-index: 10; bottom: 1.5rem; left: 50%; translate: -50% 0; width: max-content; max-width: 90vw; padding: .75rem 1.25rem; background: #161616; color: #fff; font-size: .85rem; }
   `],
   [75, `
     .shop-panel > a:first-child { font-size: .8rem; color: #777; }
@@ -133,17 +187,19 @@ const rules = [
     .shop-extra li { padding: 0; border: 0; }
   `],
   [76, `
-    section[aria-labelledby="cart-title"], section[aria-labelledby="recent-title"] { margin-top: 4rem; }
-    #cart-title, #recent-title { padding-bottom: .75rem; border-bottom: 2px solid #161616; }
+    section[aria-labelledby="recent-title"] { margin-top: 5rem; }
+    section[aria-labelledby="cart-title"] { max-width: 44rem; margin: 2rem auto; min-height: 24rem; }
+    #cart-title, #recent-title { padding-bottom: 1rem; border-bottom: 1px solid #161616; text-align: center; font-size: 1.4rem; font-weight: 400; }
+    #cart-count { color: #999; }
     #cart-items { grid-template-columns: 1fr; gap: 0; }
     #cart-items li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; border: 0; border-bottom: 1px solid #ececec; border-radius: 0; padding: .9rem 0; }
     #cart-items button { margin: 0; padding: .3rem .7rem; background: #fff; color: #161616; border-color: #d6d6d6; }
     #cart-items button:first-of-type { margin-left: auto; }
-    #cart-total { margin-block: 1rem; text-align: right; font-size: 1.15rem; font-weight: 800; }
+    #cart-total { margin-block: 1.5rem; text-align: right; font-size: 1.15rem; font-weight: 800; }
     #checkout-link { display: block; background: #161616; color: #fff; text-align: center; padding: .95rem; }
-    #recent-list { display: flex; flex-wrap: wrap; gap: 1rem; }
+    #recent-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
     #recent-list li { border-radius: 0; }
-    #recent-clear { background: none; color: #777; border: 0; padding-left: 0; text-decoration: underline; }
+    #recent-clear { display: block; margin-inline: auto; background: none; color: #999; border: 0; text-decoration: underline; }
   `],
   [77, `
     #login, #account, #checkout { max-width: 34rem; margin-inline: auto; }

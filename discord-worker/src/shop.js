@@ -1,6 +1,6 @@
 import { polishStages, polishStyles, polishMarkup, polishScript } from "./shop-polish.js";
 import { demoStages, productImage, demoStyles, catalogControls, demoPanels, demoScript } from "./shop-demo.js";
-import { renewalStages, extraProducts, renewalStyles, announcementBar, editorialHero } from "./shop-renewal.js";
+import { renewalStages, extraProducts, renewalStyles, storeHeader, sectionTitle, toast, renewalScript, editorialHero } from "./shop-renewal.js";
 import { supportStages, supportPanels, supportScript } from "./shop-support.js";
 
 var path = "shop-preview/index.html";
@@ -74,7 +74,7 @@ function renderShop(stage, interactionId) {
   </style>
 </head>
 <body>
-  ${announcementBar(stage)}${stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
+  ${stage >= 68 ? storeHeader() : stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
     ${stage >= 17 ? '<a href="#login">샘플 로그인</a>' : ""}
     ${stage >= 19 ? '<a href="#account">마이페이지</a>' : ""}
     ${stage >= 27 ? '<a href="#notices">공지</a>' : ""}
@@ -85,7 +85,7 @@ function renderShop(stage, interactionId) {
     ${stage >= 38 ? '<section class="hero" data-banner hidden><h2>겨울의 일상</h2><p>겨울에 어울리는 생활용품 모음</p><a href="#events">행사 안내</a></section><div aria-label="배너 전환"><button type="button" data-banner-turn="-1">이전 배너</button><button type="button" data-banner-turn="1">다음 배너</button></div>' : ""}
     ${stage >= 9 ? '<section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>' : ""}
     ${stage >= 7 ? '<section id="catalog" aria-label="전체 상품">' : ""}
-    ${stage >= 3 ? '<label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>' : ""}
+    ${sectionTitle(stage)}${stage >= 3 ? '<label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>' : ""}
     ${catalogControls(stage)}
     <ul id="products" aria-label="상품 목록">
       ${products.map((product, index) => {
@@ -104,7 +104,7 @@ function renderShop(stage, interactionId) {
     ${stage >= 4 ? '<section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul>' + (stage >= 5 ? '<p id="cart-total"></p>' : "") + (stage >= 46 ? '<a id="checkout-link" href="#checkout" hidden>주문하기</a>' : stage >= 21 ? '<a href="#checkout">주문서 보기</a>' : "") + (stage >= 48 ? '<button id="cart-undo" type="button" hidden>삭제 취소</button><p id="cart-limit" role="status"></p>' : "") + "</section>" : ""}
     ${stage >= 11 ? demoPanels(products, stage) : ""}
     ${stage >= 27 ? supportPanels(stage) : ""}
-    ${stage >= 39 ? polishMarkup(stage) : ""}
+    ${stage >= 39 ? polishMarkup(stage) : ""}${toast(stage)}
   </main>
   ${stage >= 3 ? `<script>
     const search = document.querySelector("#search");
@@ -144,7 +144,7 @@ function renderShop(stage, interactionId) {
     ${stage >= 4 ? renderCartScript(products, stage) : ""}
     ${demoScript(stage)}
     ${stage >= 27 ? supportScript(stage) : ""}
-    ${stage >= 39 ? polishScript(stage) : ""}
+    ${stage >= 39 ? polishScript(stage) : ""}${renewalScript(stage)}
   <\/script>` : ""}
 </body>
 </html>
