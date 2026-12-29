@@ -1,3 +1,5 @@
+import { richFooter } from "./shop-renewal.js";
+
 var polishStages = [
   ["소재와 크기", "feat: show product specifications", "상세 화면에 상품별 소재와 크기를 표시했다.", "토트백의 소재와 크기를 확인한다."],
   ["배송과 교환 안내", "feat: add delivery and returns information", "상세 화면에서 배송·교환 안내를 펼칠 수 있게 했다.", "배송·교환 안내를 열고 닫는다."],
@@ -52,11 +54,11 @@ function polishStyles(stage) {
 }
 function detailExtras(products, index, stage) {
   const specifications = [["리넨 혼방", "36 × 40cm"], ["세라믹", "320mL"], ["종이", "9 × 14cm"]];
-  const [material, size] = specifications[index];
+  const [material, size] = products[index].spec ?? specifications[index];
   return `<div class="shop-extra">
     <h3>상품 정보</h3><dl><dt>소재</dt><dd>${material}</dd><dt>크기·용량</dt><dd>${size}</dd></dl>
     ${stage >= 40 ? "<details><summary>배송·교환 안내</summary><p>체험 주문에는 배송과 교환이 발생하지 않습니다.</p></details>" : ""}
-    ${stage >= 41 ? "<h3>함께 보는 상품</h3><ul>" + products.map((product, other) => other === index ? "" : `<li><a href="#detail-${other}">${product.name}</a></li>`).join("") + "</ul>" : ""}
+    ${stage >= 41 ? "<h3>함께 보는 상품</h3><ul>" + products.map((product, other) => other === index || (stage >= 73 && (other - index + products.length) % products.length > 3) ? "" : `<li><a href="#detail-${other}">${product.name}</a></li>`).join("") + "</ul>" : ""}
     ${stage >= 43 ? `<button type="button" data-wish="${index}" aria-pressed="false">찜하기</button>` : ""}
     ${stage >= 59 ? `<button type="button" data-view-image="${index}">큰 이미지 열기</button>` : ""}
     ${stage >= 63 ? '<button type="button" data-share>상품 주소 복사</button><p data-share-status role="status"></p>' : ""}
@@ -71,7 +73,7 @@ function accountExtras(stage) {
 }
 function polishMarkup(stage) {
   return `
-    ${stage >= 57 ? '<footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>' : ""}
+    ${stage >= 78 ? richFooter() : stage >= 57 ? '<footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>' : ""}
     ${stage >= 59 ? '<dialog id="product-viewer" aria-label="상품 이미지"><div id="viewer-image"></div><form method="dialog"><button>닫기</button></form></dialog>' : ""}
     ${stage >= 64 ? '<section class="shop-panel" id="missing-page" aria-labelledby="missing-title"><h2 id="missing-title">페이지를 찾을 수 없어요</h2><p><a href="#catalog">상품 목록으로 돌아가기</a></p></section>' : ""}
   `;

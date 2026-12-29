@@ -1,3 +1,4 @@
+import { productArt } from "./shop-renewal.js";
 import { sampleAddresses, detailExtras, accountExtras } from "./shop-polish.js";
 
 var demoStages = [
@@ -21,6 +22,7 @@ var demoStages = [
 ];
 var mugPhoto = "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=720&q=80";
 function productImage(product, index, stage) {
+  if (stage >= 70) return productArt(product, index);
   if (stage < 10) return `<div class="product-icon" aria-hidden="true">${product.swatch}</div>`;
   if (index === 1) return `<img class="product-photo" src="${mugPhoto}" alt="밝은 배경에 놓인 흰 세라믹 머그" width="720" height="540"${stage >= 60 ? ' loading="lazy" decoding="async"' : ""}>`;
   return `<div class="product-illustration item-${index}" role="img" aria-label="${product.name} 제품 일러스트"></div>`;
@@ -64,8 +66,8 @@ function demoPanels(products, stage) {
       <a href="#catalog">상품 목록</a><div class="detail-grid">
       <div><div class="detail-image">${productImage(product, index, stage)}</div>
       ${stage >= 12 ? '<button type="button" data-zoom-image aria-pressed="false">확대 보기</button>' : ""}</div>
-      <div><h2 id="detail-title-${index}">${product.name}</h2><p>${descriptions[index]}</p><p>${won.format(product.price)}원</p>
-      ${stage >= 13 ? `<p>${options[index][0]} 재고 있음</p><label>옵션 <select data-option><option value="available">${options[index][0]}</option><option value="sold-out">${options[index][1]} (품절)</option>${stage >= 47 ? `<option value="alternate">${alternate[index]}</option>` : ""}</select></label><p data-stock role="status"></p>` : ""}
+      <div><h2 id="detail-title-${index}">${product.name}</h2><p>${product.description ?? descriptions[index]}</p><p>${won.format(product.price)}원</p>
+      ${stage >= 13 ? `<p>${(product.options ?? options[index])[0]} 재고 있음</p><label>옵션 <select data-option><option value="available">${(product.options ?? options[index])[0]}</option><option value="sold-out">${(product.options ?? options[index])[1]} (품절)</option>${stage >= 47 ? `<option value="alternate">${product.alternate ?? alternate[index]}</option>` : ""}</select></label><p data-stock role="status"></p>` : ""}
       ${stage >= 14 ? `<form data-add-detail="${index}"><label>수량 <input name="quantity" type="number" min="1" max="99" value="1" required></label><button>장바구니에 담기</button><p data-added role="status"></p><a href="#cart-title">장바구니 보기</a></form>` : ""}
       ${stage >= 39 ? detailExtras(products, index, stage) : ""}
       </div></div></section>`).join("") : ""}
