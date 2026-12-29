@@ -1,3 +1,5 @@
+import { moreNotices, moreQuestions } from "./shop-premium.js";
+
 var supportStages = [
   ["공지 목록", "feat: list storefront announcements", "공지 제목과 게시일을 표시했다.", "공지 메뉴를 열고 게시일을 확인한다."],
   ["공지 상세", "feat: show announcement details", "공지 본문과 목록으로 이동하는 링크를 추가했다.", "공지 제목을 선택하고 목록으로 돌아간다."],
@@ -25,15 +27,15 @@ function supportPanels(stage) {
     <section class="shop-panel" id="notices" aria-labelledby="notice-title">
       <h2 id="notice-title">공지사항</h2>
       ${stage >= 29 ? '<label>공지 검색 <input id="notice-search" type="search"></label><p id="notice-empty" role="status" hidden>해당하는 공지가 없어요.</p>' : ""}
-      <ul id="notice-list">${notices.map((notice, index) => `<li>${stage >= 29 && notice.pinned ? "<small>고정</small> " : ""}
+      <ul id="notice-list">${(stage >= 97 ? [...notices, ...moreNotices] : notices).map((notice, index) => `<li>${stage >= 29 && notice.pinned ? "<small>고정</small> " : ""}
         ${stage >= 28 ? `<a href="#notice-${index}">${notice.title}</a>` : notice.title}
         <p><time datetime="${notice.date}">${notice.date}</time></p></li>`).join("")}</ul>
       ${stage >= 56 ? pageControls("notice", "공지 페이지") : ""}
     </section>
-    ${stage >= 28 ? notices.map((notice, index) => `<article class="shop-panel" id="notice-${index}">
+    ${stage >= 28 ? (stage >= 97 ? [...notices, ...moreNotices] : notices).map((notice, index) => `<article class="shop-panel" id="notice-${index}">
       <a href="#notices">공지 목록</a><h2>${notice.title}</h2><p>${notice.text}</p></article>`).join("") : ""}
     ${stage >= 30 ? `<section class="shop-panel" id="inquiries" aria-labelledby="inquiry-title"><h2 id="inquiry-title">문의 게시판</h2>
-      <details><summary>배송은 며칠 걸리나요?</summary><p>체험 주문은 결제와 배송이 진행되지 않습니다.</p></details>
+      <details><summary>배송은 며칠 걸리나요?</summary><p>체험 주문은 결제와 배송이 진행되지 않습니다.</p></details>${moreQuestions(stage)}
       ${stage >= 31 ? '<h3>문의 작성</h3><form id="inquiry-form"><label>제목 <input name="subject" maxlength="60" required></label>' + (stage >= 55 ? '<label>분류 <select name="category"><option>상품</option><option>배송</option><option>기타</option></select></label>' : "") + '<label>내용 <textarea name="message" minlength="5" maxlength="500" required></textarea></label><button>확인</button><p id="inquiry-status" role="status"></p></form>' : ""}
       ${stage >= 32 ? "<h3>내 문의</h3>" + (stage >= 55 ? '<label>내 문의 검색 <input id="inquiry-search" type="search"></label>' : "") + '<p id="inquiries-empty">저장된 문의가 없어요.</p><ul id="inquiry-list"></ul>' : ""}
       ${stage >= 56 ? pageControls("inquiry", "내 문의 페이지") : ""}
@@ -52,7 +54,7 @@ function supportScript(stage) {
   return `
     ${stage >= 56 ? pagingScript() : ""}
     const noticeSearch = document.querySelector("#notice-search");
-    const noticePager = ${stage >= 56 ? 'pager("notice", 1, renderNotices)' : "null"};
+    const noticePager = ${stage >= 56 ? 'pager("notice", ' + (stage >= 97 ? 5 : 1) + ', renderNotices)' : "null"};
     function renderNotices() {
       if (!noticeSearch) return;
       const search = noticeSearch.value.trim();

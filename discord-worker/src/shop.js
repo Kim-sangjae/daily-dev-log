@@ -1,6 +1,7 @@
 import { polishStages, polishStyles, polishMarkup, polishScript } from "./shop-polish.js";
 import { demoStages, productImage, demoStyles, catalogControls, demoPanels, demoScript } from "./shop-demo.js";
 import { renewalStages, extraProducts, renewalStyles, storeHeader, sectionTitle, toast, renewalScript, editorialHero } from "./shop-renewal.js";
+import { premiumStages, premiumStyles, premiumScript, premiumMarkup, fontLink, skipLink } from "./shop-premium.js";
 import { supportStages, supportPanels, supportScript } from "./shop-support.js";
 
 var path = "shop-preview/index.html";
@@ -19,7 +20,8 @@ var stages = [
   ...demoStages,
   ...supportStages,
   ...polishStages,
-  ...renewalStages
+  ...renewalStages,
+  ...premiumStages
 ];
 function renderShop(stage, interactionId) {
   const products = [
@@ -35,7 +37,7 @@ function renderShop(stage, interactionId) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>일상의 물건</title>
+  <title>일상의 물건</title>${fontLink(stage)}
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 3rem 1.25rem; background: #f6f3ed; color: #262d29; font: 1rem/1.5 system-ui, sans-serif; }
@@ -70,11 +72,11 @@ function renderShop(stage, interactionId) {
     #products li:target { outline: 2px solid #876440; outline-offset: 3px; }
     ` : ""}
     ${stage >= 10 ? demoStyles() : ""}
-    ${stage >= 39 ? polishStyles(stage) : ""}${renewalStyles(stage)}
+    ${stage >= 39 ? polishStyles(stage) : ""}${renewalStyles(stage)}${premiumStyles(stage)}
   </style>
 </head>
 <body>
-  ${stage >= 68 ? storeHeader() : stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
+  ${skipLink(stage)}${stage >= 68 ? storeHeader() : stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
     ${stage >= 17 ? '<a href="#login">샘플 로그인</a>' : ""}
     ${stage >= 19 ? '<a href="#account">마이페이지</a>' : ""}
     ${stage >= 27 ? '<a href="#notices">공지</a>' : ""}
@@ -104,7 +106,7 @@ function renderShop(stage, interactionId) {
     ${stage >= 4 ? '<section aria-labelledby="cart-title"><h2 id="cart-title">장바구니</h2><p id="cart-count" role="status"></p><ul id="cart-items"></ul>' + (stage >= 5 ? '<p id="cart-total"></p>' : "") + (stage >= 46 ? '<a id="checkout-link" href="#checkout" hidden>주문하기</a>' : stage >= 21 ? '<a href="#checkout">주문서 보기</a>' : "") + (stage >= 48 ? '<button id="cart-undo" type="button" hidden>삭제 취소</button><p id="cart-limit" role="status"></p>' : "") + "</section>" : ""}
     ${stage >= 11 ? demoPanels(products, stage) : ""}
     ${stage >= 27 ? supportPanels(stage) : ""}
-    ${stage >= 39 ? polishMarkup(stage) : ""}${toast(stage)}
+    ${premiumMarkup(stage)}${stage >= 39 ? polishMarkup(stage) : ""}${toast(stage)}
   </main>
   ${stage >= 3 ? `<script>
     const search = document.querySelector("#search");
@@ -144,7 +146,7 @@ function renderShop(stage, interactionId) {
     ${stage >= 4 ? renderCartScript(products, stage) : ""}
     ${demoScript(stage)}
     ${stage >= 27 ? supportScript(stage) : ""}
-    ${stage >= 39 ? polishScript(stage) : ""}${renewalScript(stage)}
+    ${stage >= 39 ? polishScript(stage) : ""}${renewalScript(stage)}${premiumScript(stage)}
   <\/script>` : ""}
 </body>
 </html>
@@ -312,7 +314,7 @@ async function serveShopPreview(env) {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=15",
         "x-content-type-options": "nosniff",
-        "content-security-policy": "default-src 'none'; img-src https://images.unsplash.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"
+        "content-security-policy": "default-src 'none'; img-src https://images.unsplash.com; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; frame-ancestors 'none'"
       }
     });
   } catch {

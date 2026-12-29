@@ -73,7 +73,7 @@ function accountExtras(stage) {
 }
 function polishMarkup(stage) {
   return `
-    ${stage >= 78 ? richFooter() : stage >= 57 ? '<footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>' : ""}
+    ${stage >= 78 ? richFooter(stage) : stage >= 57 ? '<footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>' : ""}
     ${stage >= 59 ? '<dialog id="product-viewer" aria-label="상품 이미지"><div id="viewer-image"></div><form method="dialog"><button>닫기</button></form></dialog>' : ""}
     ${stage >= 64 ? '<section class="shop-panel" id="missing-page" aria-labelledby="missing-title"><h2 id="missing-title">페이지를 찾을 수 없어요</h2><p><a href="#catalog">상품 목록으로 돌아가기</a></p></section>' : ""}
   `;

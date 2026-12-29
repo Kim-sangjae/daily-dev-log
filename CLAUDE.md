@@ -29,8 +29,9 @@ AI가 실행 때마다 만드는 것이 아니라, 코드에 써 둔 화면을 `
 | 27~38 | `supportStages` | `shop-support.js` |
 | 39~66 | `polishStages` | `shop-polish.js` |
 | 67~78 | `renewalStages` (화면 리뉴얼) | `shop-renewal.js` |
+| 79~100 | `premiumStages` (세부 UI·기능) | `shop-premium.js` |
 
-2026-12-29에 67~78단계를 작성했다. 진행 상태는 아래 검사 명령으로 확인한다.
+2026-12-29에 67~100단계를 작성했다. 진행 상태는 아래 검사 명령으로 확인한다.
 
 ## 새 단계 추가
 
@@ -56,3 +57,8 @@ AI가 실행 때마다 만드는 것이 아니라, 코드에 써 둔 화면을 `
 - `wrangler.toml`의 `keep_vars = true`를 지우지 않는다. Discord ID 3개는 대시보드에만 있다.
 - 원본은 `discord-worker/src/`다. 대시보드의 코드 편집기에서 직접 고치면 다음 배포 때 사라진다.
 - `discord-worker/deployed/worker.js`는 2026-12-29에 대시보드에서 복사한 보관본이다. 수정하지 않는다.
+
+## 화면 확인 시 참고
+
+- 79단계부터 글꼴(Pretendard)을 `cdn.jsdelivr.net`에서 불러온다. 허용 주소는 `shop.js`의 CSP에 있다.
+- 상품 이미지는 직접 그린 SVG다. 색상별 그림은 `shop-premium.js`의 `repaint` 색 치환표를 쓴다.

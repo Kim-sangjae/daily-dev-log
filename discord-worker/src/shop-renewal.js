@@ -85,11 +85,11 @@ export function editorialHero() {
   return `<section class="hero hero-editorial" data-banner><div class="hero-copy"><p class="eyebrow">WINTER SELECTION</p><h1>매일의 결을<br>고르다</h1><p>오래 곁에 두고 쓰는 가방과 주방, 문구.</p><a href="#catalog">컬렉션 보기</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 500">${artwork[0]}</svg><svg viewBox="0 0 400 500">${artwork[1]}</svg></div></section>`;
 }
 
-export function richFooter() {
+export function richFooter(stage) {
   return `<footer class="shop-footer footer-rich">
     <div><strong>일상의 물건</strong><p>매일 손이 가는 물건을 고르는 체험용 스토어입니다. 실제 결제와 배송은 없습니다.</p></div>
     <div><h3>SHOP</h3><a href="#catalog">전체 상품</a><a href="#cart-title">장바구니</a><a href="#account">마이페이지</a></div>
-    <div><h3>HELP</h3><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#events">이벤트</a></div>
+    <div><h3>HELP</h3><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#events">이벤트</a>${stage >= 99 ? '<a href="#about">브랜드 소개</a><a href="#guide">이용 안내</a>' : ""}</div>
   </footer>`;
 }
 
