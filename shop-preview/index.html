@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:68 interaction:1587397126487548076 -->
+<!-- shop-stage:69 interaction:1587397158267658424 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -100,6 +100,18 @@
     .store-header nav { grid-column: 1 / -1; justify-content: center; gap: .5rem 1.75rem; padding-top: .5rem; font-size: .9rem; }
     .shop-panel, #cart-title, #catalog { scroll-margin-top: 8rem; }
   
+    .hero-editorial { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: center; padding: 0; overflow: hidden; }
+    .hero { border-radius: 0; background: #f2f2f2; color: #161616; margin-bottom: 0; min-height: 24rem; }
+    .hero h1, .hero h2 { font-family: inherit; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; font-weight: 500; letter-spacing: -.04em; }
+    .hero-copy { padding: clamp(2rem, 6vw, 5rem); }
+    .eyebrow { font-size: .72rem; letter-spacing: .2em; margin-bottom: 1rem; }
+    .hero a { border-radius: 0; background: #161616; color: #fff; padding: .85rem 1.8rem; font-size: .85rem; }
+    .hero-art { display: flex; align-self: stretch; align-items: center; background: #ebebeb; }
+    .hero-art svg { width: 50%; }
+    div[aria-label="배너 전환"] { display: flex; justify-content: center; gap: .25rem; }
+    [data-banner-turn] { background: none; color: #999; border: 0; margin-top: .5rem; font-size: .75rem; }
+    .featured { display: none; }
+  
   </style>
 </head>
 <body>
@@ -107,7 +119,7 @@
     <div class="header-icons"><a href="#account" aria-label="마이페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a><a href="#catalog" data-focus-search aria-label="상품 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></a><a href="#cart-title" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/></svg><span id="nav-cart-count">0</span></a></div>
     <nav id="shop-navigation" data-collapsed aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog" data-category="">전체 상품</a><a href="#catalog" data-category="가방">가방</a><a href="#catalog" data-category="주방">주방</a><a href="#catalog" data-category="문구">문구</a><a href="#events">이벤트</a><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#login">샘플 로그인</a></nav></header>
   <main id="home">
-    <section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>
+    <section class="hero hero-editorial" data-banner><div class="hero-copy"><p class="eyebrow">WINTER SELECTION</p><h1>매일의 결을<br>고르다</h1><p>오래 곁에 두고 쓰는 가방과 주방, 문구.</p><a href="#catalog">컬렉션 보기</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 500"><ellipse cx="200" cy="404" rx="122" ry="12" fill="#000" opacity=".07"/><path d="M150 208c0-118 100-118 100 0" fill="none" stroke="#a98d68" stroke-width="13"/><path d="M98 196h204l-16 202H114z" fill="#cdb48f"/><path d="M98 196h204l-2 24H100z" fill="#b99d76"/><rect x="176" y="286" width="48" height="26" fill="#efe6d6"/></svg><svg viewBox="0 0 400 500"><ellipse cx="196" cy="390" rx="100" ry="12" fill="#000" opacity=".07"/><path d="M268 232c66-4 62 100-6 96" fill="none" stroke="#d9d3c8" stroke-width="22"/><path d="M118 196h156v150q0 40-40 40h-76q-40 0-40-40z" fill="#f4f1ea"/><ellipse cx="196" cy="196" rx="78" ry="16" fill="#d9d3c8"/><ellipse cx="196" cy="199" rx="66" ry="10" fill="#5b4231"/></svg></div></section>
     <section class="hero" data-banner hidden><h2>겨울의 일상</h2><p>겨울에 어울리는 생활용품 모음</p><a href="#events">행사 안내</a></section><div aria-label="배너 전환"><button type="button" data-banner-turn="-1">이전 배너</button><button type="button" data-banner-turn="1">다음 배너</button></div>
     <section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>
     <section id="catalog" aria-label="전체 상품">
