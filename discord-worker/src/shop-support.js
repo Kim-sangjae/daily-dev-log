@@ -1,3 +1,4 @@
+import { eventPhoto } from "./shop-photos.js";
 import { moreNotices, moreQuestions } from "./shop-premium.js";
 
 var supportStages = [
@@ -42,9 +43,9 @@ function supportPanels(stage) {
       ${stage >= 34 ? '<button type="button" id="operator-mode" hidden aria-pressed="false">운영자 체험</button>' : ""}
       </section>` : ""}
     ${stage >= 35 ? `<section class="shop-panel" id="events" aria-labelledby="events-title"><h2 id="events-title">겨울의 일상</h2>
-      <p>따뜻한 한 잔과 함께 쓰는 겨울 생활용품을 모았어요.</p>
+${eventPhoto(stage, "popup-light", "event-photo")}      <p>따뜻한 한 잔과 함께 쓰는 겨울 생활용품을 모았어요.</p>
       ${stage >= 37 ? '<p id="event-dates"></p><p id="event-status"></p>' : ""}<a href="#catalog">상품 둘러보기</a></section>
-      <dialog id="event-dialog" aria-labelledby="event-dialog-title"><h2 id="event-dialog-title">겨울의 일상</h2>
+      <dialog id="event-dialog" aria-labelledby="event-dialog-title">${eventPhoto(stage, "popup-knit", "popup-photo")}<h2 id="event-dialog-title">겨울의 일상</h2>
       <p>겨울 생활용품을 만나보세요.</p><a id="event-link" href="#events">행사 안내</a>
       <form method="dialog"><button>닫기</button>
       ${stage >= 36 ? '<button value="today">오늘 하루 닫기</button>' : ""}</form></dialog>` : ""}

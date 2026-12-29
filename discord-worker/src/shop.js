@@ -1,7 +1,8 @@
 import { polishStages, polishStyles, polishMarkup, polishScript } from "./shop-polish.js";
 import { demoStages, productImage, demoStyles, catalogControls, demoPanels, demoScript } from "./shop-demo.js";
-import { renewalStages, extraProducts, renewalStyles, storeHeader, sectionTitle, toast, renewalScript, editorialHero } from "./shop-renewal.js";
+import { renewalStages, renewalStyles, storeHeader, sectionTitle, toast, renewalScript, editorialHero } from "./shop-renewal.js";
 import { premiumStages, premiumStyles, premiumScript, premiumMarkup, fontLink, skipLink } from "./shop-premium.js";
+import { PHOTO_STAGE, photoProducts, photoStyles } from "./shop-photos.js";
 import { supportStages, supportPanels, supportScript } from "./shop-support.js";
 
 var path = "shop-preview/index.html";
@@ -29,7 +30,9 @@ function renderShop(stage, interactionId) {
     { name: "세라믹 머그", price: 18e3, swatch: "☕", category: "주방" },
     { name: "포켓 노트", price: 6e3, swatch: "📓", category: "문구" }
   ];
-  if (stage >= 73) products.push(...extraProducts);
+  if (stage >= PHOTO_STAGE) {
+    photoProducts.forEach((product, index) => { products[index] = { ...products[index], ...product }; });
+  }
   const won = new Intl.NumberFormat("ko-KR");
   return `<!doctype html>
 <!-- shop-stage:${stage} interaction:${interactionId} -->
@@ -72,18 +75,18 @@ function renderShop(stage, interactionId) {
     #products li:target { outline: 2px solid #876440; outline-offset: 3px; }
     ` : ""}
     ${stage >= 10 ? demoStyles() : ""}
-    ${stage >= 39 ? polishStyles(stage) : ""}${renewalStyles(stage)}${premiumStyles(stage)}
+    ${stage >= 39 ? polishStyles(stage) : ""}${renewalStyles(stage)}${premiumStyles(stage)}${photoStyles(stage)}
   </style>
 </head>
 <body>
-  ${skipLink(stage)}${stage >= 68 ? storeHeader() : stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
+  ${skipLink(stage)}${stage >= 68 ? storeHeader(stage) : stage >= 7 ? `<header class="store-header"><a class="wordmark" href="#home">일상의 물건</a>${stage >= 58 ? '<button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false">메뉴</button>' : ""}<nav id="shop-navigation" ${stage >= 58 ? "data-collapsed" : ""} aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog">상품</a><a href="#cart-title">장바구니${stage >= 45 ? ' <span id="nav-cart-count">0</span>' : ""}</a>
     ${stage >= 17 ? '<a href="#login">샘플 로그인</a>' : ""}
     ${stage >= 19 ? '<a href="#account">마이페이지</a>' : ""}
     ${stage >= 27 ? '<a href="#notices">공지</a>' : ""}
     ${stage >= 30 ? '<a href="#inquiries">문의</a>' : ""}
     ${stage >= 35 ? '<a href="#events">이벤트</a>' : ""}</nav></header>` : ""}
   <main${stage >= 7 ? ' id="home"' : ""}>
-    ${stage >= 69 ? editorialHero() : stage >= 8 ? '<section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>' : "<h1>일상의 물건</h1>"}
+    ${stage >= 69 ? editorialHero(stage) : stage >= 8 ? '<section class="hero" data-banner><h1>일상의 물건</h1><p>매일 손이 가는 가방, 한 잔을 위한 머그, 생각을 담는 노트.</p><a href="#catalog">상품 둘러보기</a></section>' : "<h1>일상의 물건</h1>"}
     ${stage >= 38 ? '<section class="hero" data-banner hidden><h2>겨울의 일상</h2><p>겨울에 어울리는 생활용품 모음</p><a href="#events">행사 안내</a></section><div aria-label="배너 전환"><button type="button" data-banner-turn="-1">이전 배너</button><button type="button" data-banner-turn="1">다음 배너</button></div>' : ""}
     ${stage >= 9 ? '<section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>' : ""}
     ${stage >= 7 ? '<section id="catalog" aria-label="전체 상품">' : ""}
@@ -314,7 +317,7 @@ async function serveShopPreview(env) {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=15",
         "x-content-type-options": "nosniff",
-        "content-security-policy": "default-src 'none'; img-src https://images.unsplash.com; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; frame-ancestors 'none'"
+        "content-security-policy": "default-src 'none'; img-src https://images.unsplash.com https://raw.githubusercontent.com; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; base-uri 'none'; frame-ancestors 'none'"
       }
     });
   } catch {

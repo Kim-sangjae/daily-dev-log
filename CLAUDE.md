@@ -61,4 +61,4 @@ AI가 실행 때마다 만드는 것이 아니라, 코드에 써 둔 화면을 `
 ## 화면 확인 시 참고
 
 - 79단계부터 글꼴(Pretendard)을 `cdn.jsdelivr.net`에서 불러온다. 허용 주소는 `shop.js`의 CSP에 있다.
-- 상품 이미지는 직접 그린 SVG다. 색상별 그림은 `shop-premium.js`의 `repaint` 색 치환표를 쓴다.
+- 70~72단계의 상품 그림은 직접 그린 SVG다. 73단계부터는 `shop/`의 사진을 `shop-photos.js`가 커밋 고정 raw 주소로 불러온다. 사진을 바꾸면 `BASE`의 커밋도 바꾼다.

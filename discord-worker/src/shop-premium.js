@@ -4,16 +4,16 @@ export const premiumStages = [
   ["색상 정리", "style: unify colors with readable contrast", "색상을 한곳에서 관리하고 흐린 글씨의 대비를 높였다.", "회색 안내 글씨가 잘 읽히는지 확인한다."],
   ["배치 정돈", "style: align layout and spacing", "모든 화면의 좌우 폭과 여백, 제목 크기를 같은 기준으로 맞췄다.", "PC와 휴대폰에서 좌우 선이 맞는지 확인한다."],
   ["메인 슬라이드", "feat: refine the hero carousel", "배너에 화살표와 위치 표시 점을 넣고 두 번째 배너를 새로 꾸몄다.", "점과 화살표로 배너를 넘긴다."],
-  ["분류 버튼", "feat: add category chips and item count", "분류 선택을 버튼으로 바꾸고 보이는 상품 수를 표시했다.", "가방 버튼을 눌러 상품 수가 바뀌는지 확인한다."],
+  ["분류 버튼", "feat: add category chips and item count", "분류 선택을 버튼으로 바꾸고 보이는 상품 수를 표시했다.", "패션 버튼을 눌러 상품 수가 바뀌는지 확인한다."],
   ["카드 찜하기", "feat: toggle wishlist from product cards", "상품 목록에서 바로 찜할 수 있는 하트 버튼을 추가했다.", "하트를 누른 뒤 마이페이지의 찜 목록을 확인한다."],
-  ["색상 미리보기", "feat: show color options on product cards", "상품 카드에 고를 수 있는 색상을 점으로 표시했다.", "카드마다 색상 점이 보이는지 확인한다."],
+  ["상품 소개 한 줄", "feat: show short descriptions on product cards", "상품 카드에 한 줄 소개를 표시했다.", "카드마다 소개 문구가 보이는지 확인한다."],
   ["검색 결과", "feat: improve the empty search state", "검색 결과가 없을 때 전체 상품으로 돌아가는 버튼을 추가했다.", "없는 상품을 검색한 뒤 버튼을 누른다."],
-  ["색상 선택", "feat: choose options with color swatches", "상세 화면에 위치 경로와 색상 선택 버튼을 넣고 확대 버튼을 하나로 합쳤다.", "품절 색상을 눌러 담기 버튼이 막히는지 확인한다."],
-  ["색상별 이미지", "feat: update artwork by selected color", "선택한 색상에 맞춰 상품 그림이 바뀌게 했다.", "색상을 바꾸며 그림을 확인한다."],
+  ["옵션 선택", "feat: choose options with buttons", "상세 화면에 위치 경로와 옵션 선택 버튼을 넣고 확대 버튼을 하나로 합쳤다.", "품절 옵션을 눌러 담기 버튼이 막히는지 확인한다."],
+  ["비슷한 상품", "feat: show related products with photos", "함께 보는 상품을 사진 카드로 바꿨다.", "상세 아래의 상품 사진을 눌러 이동한다."],
   ["수량 조절", "feat: add a quantity stepper with subtotal", "수량을 버튼으로 조절하고 선택 금액을 바로 보여준다.", "수량을 3개로 늘려 금액을 확인한다."],
   ["바로 구매", "feat: add buy now to product details", "상세 화면에서 담고 곧바로 주문서로 가는 버튼을 추가했다.", "바로 구매를 눌러 주문서를 확인한다."],
   ["체험 후기", "feat: write demo product reviews", "이 브라우저에만 저장되는 별점 후기를 작성하고 지울 수 있게 했다.", "후기를 남긴 뒤 새로고침해 확인한다."],
-  ["장바구니 상품 정보", "feat: show thumbnails and unit prices in cart", "장바구니에 상품 그림과 개당 가격을 표시했다.", "색상이 다른 상품을 담아 그림을 비교한다."],
+  ["장바구니 상품 정보", "feat: show thumbnails and unit prices in cart", "장바구니에 상품 그림과 개당 가격을 표시했다.", "상품을 담아 사진과 개당 가격을 확인한다."],
   ["무료배송 안내", "feat: show free shipping progress and empty cart", "무료배송까지 남은 금액과 빈 장바구니 안내를 추가했다.", "5만 원 전후로 담아 안내 문구를 확인한다."],
   ["주문서 배치", "style: arrange checkout in two columns", "주문서를 입력 영역과 결제 요약의 두 단으로 배치했다.", "PC에서 두 단, 휴대폰에서 한 단인지 확인한다."],
   ["주문 완료 화면", "feat: add an order confirmation page", "모의 주문 후 주문 번호를 보여주는 완료 화면으로 이동한다.", "주문을 완료하고 주문 번호를 확인한다."],
@@ -27,9 +27,9 @@ export const premiumStages = [
 export const moreNotices = [
   { title: "무료배송 기준 안내", date: "2026-11-28", text: "상품 금액 5만 원 이상이면 배송비가 0원으로 계산됩니다. 체험 주문에는 실제 배송이 없습니다.", pinned: false },
   { title: "체험 쿠폰 DEMO5 사용 방법", date: "2026-11-24", text: "주문서의 체험 쿠폰 칸에 DEMO5를 입력하면 5,000원이 할인됩니다.", pinned: false },
-  { title: "새 상품 입고 소식", date: "2026-11-20", text: "가방, 주방, 문구 분류에 새 상품 다섯 가지를 들였습니다.", pinned: false },
+  { title: "새 상품 입고 소식", date: "2026-11-20", text: "패션, 주방, 리빙, 문구 분류에 새 상품을 들였습니다.", pinned: false },
   { title: "저장 정보 안내", date: "2026-11-15", text: "장바구니와 주문 내역은 사용 중인 브라우저에만 저장됩니다.", pinned: false },
-  { title: "상품 색상 표현 안내", date: "2026-11-10", text: "상품 이미지는 일러스트이며 실제 색상을 나타내지 않습니다.", pinned: false },
+  { title: "상품 사진 안내", date: "2026-11-10", text: "상품 사진은 체험용으로 만든 이미지이며 실제 판매 상품이 아닙니다.", pinned: false },
 ];
 
 export function fontLink(stage) {
@@ -47,7 +47,7 @@ export function moreQuestions(stage) {
 }
 
 export function premiumMarkup(stage) {
-  return `${stage >= 95 ? '<section class="shop-panel" id="order-complete" aria-labelledby="complete-title"><h2 id="complete-title">주문이 완료되었습니다</h2><p id="complete-number"></p><p>체험 주문이라 결제와 배송은 진행되지 않습니다.</p><div class="complete-actions"><a href="#account">주문 내역 보기</a><a href="#catalog">계속 둘러보기</a></div></section>' : ""}${stage >= 99 ? '<section class="shop-panel info-page" id="about" aria-labelledby="about-title"><h2 id="about-title">브랜드 소개</h2><p>일상의 물건은 매일 손이 가는 가방, 주방용품, 문구를 고르는 가상의 편집숍입니다.</p><h3>고르는 기준</h3><p>오래 써도 질리지 않는 형태, 손질하기 쉬운 소재, 과하지 않은 색을 우선합니다.</p></section><section class="shop-panel info-page" id="guide" aria-labelledby="guide-title"><h2 id="guide-title">이용 안내</h2><h3>주문과 배송</h3><p>모든 주문은 모의 주문입니다. 5만 원 미만은 배송비 3,000원이 계산됩니다.</p><h3>저장되는 정보</h3><p>장바구니, 찜, 주문, 문의, 후기는 이 브라우저의 저장소에만 남고 서버로 보내지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다.</p></section>' : ""}${stage >= 100 ? '<button type="button" id="to-top" aria-label="맨 위로" hidden>↑</button>' : ""}`;
+  return `${stage >= 95 ? '<section class="shop-panel" id="order-complete" aria-labelledby="complete-title"><h2 id="complete-title">주문이 완료되었습니다</h2><p id="complete-number"></p><p>체험 주문이라 결제와 배송은 진행되지 않습니다.</p><div class="complete-actions"><a href="#account">주문 내역 보기</a><a href="#catalog">계속 둘러보기</a></div></section>' : ""}${stage >= 99 ? '<section class="shop-panel info-page" id="about" aria-labelledby="about-title"><h2 id="about-title">브랜드 소개</h2><p>일상의 물건은 매일 손이 가는 패션 소품, 주방용품, 생활용품, 문구를 고르는 가상의 편집숍입니다.</p><h3>고르는 기준</h3><p>오래 써도 질리지 않는 형태, 손질하기 쉬운 소재, 과하지 않은 색을 우선합니다.</p></section><section class="shop-panel info-page" id="guide" aria-labelledby="guide-title"><h2 id="guide-title">이용 안내</h2><h3>주문과 배송</h3><p>모든 주문은 모의 주문입니다. 5만 원 미만은 배송비 3,000원이 계산됩니다.</p><h3>저장되는 정보</h3><p>장바구니, 찜, 주문, 문의, 후기는 이 브라우저의 저장소에만 남고 서버로 보내지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다.</p></section>' : ""}${stage >= 100 ? '<button type="button" id="to-top" aria-label="맨 위로" hidden>↑</button>' : ""}`;
 }
 
 export function skipLink(stage) {
@@ -108,8 +108,7 @@ const styles = [
     #products li:hover > :first-child { filter: brightness(.96); }
   `],
   [85, `
-    .color-dots { display: flex; gap: .3rem; margin-top: .45rem; }
-    .color-dots span { width: .7rem; height: .7rem; border-radius: 50%; border: 1px solid #0002; }
+    .card-note { font-size: .78rem; color: var(--sub); margin-top: .2rem; }
   `],
   [86, `
     #no-results { text-align: center; padding: 4rem 0; color: var(--sub); }
@@ -126,9 +125,14 @@ const styles = [
     #product-viewer button { margin-top: 1rem; }
     .swatches { display: flex; flex-wrap: wrap; gap: .5rem; margin: .25rem 0 .5rem; }
     .swatches button { display: flex; align-items: center; gap: .45rem; margin: 0; padding: .5rem .85rem; background: #fff; color: var(--ink); border-color: var(--line); }
-    .swatches button::before { content: ""; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid #0002; background: var(--swatch); }
     .swatches button[aria-pressed="true"] { border-color: var(--ink); }
     .swatches button[data-value="sold-out"] { color: var(--sub); text-decoration: line-through; }
+  `],
+  [88, `
+    .shop-extra ul.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .related-grid li { border: 0; padding: 0; background: none; min-width: 0; }
+    .related-grid a { display: block; font-size: .8rem; text-decoration: none; }
+    .related-grid .product-art { margin-bottom: .4rem; }
   `],
   [89, `
     .detail-grid form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -222,27 +226,6 @@ const helpers = String.raw`
       return node;
     };
     const krw = value => won.format(value) + "원";
-    const swatchColors = [["#cdb48f", "#e6dcc6"], ["#f4f1ea", "#e9dfc4"], ["#2f4438", "#e4e0d6"], ["#44443f", "#d9d0bb"], ["#e6ddcb", "#7b7d55"], ["#dbe4e4", "#c9872f"], ["#d8ccb6", "#eceae4"], ["#b8975a", "#b9bdc0"]];
-    const soldColors = ["#3f3f3c", "#a9b8a0", "#cdb48f", "#6d6f4c", "#a3a3a0", "#77777a", "#4a4a47", "#242424"];
-    const repaint = [
-      [["#cdb48f", "#e6dcc6"], ["#b99d76", "#d3c7ab"], ["#a98d68", "#bfae8e"]],
-      [["#f4f1ea", "#eadfc4"], ["#d9d3c8", "#d0c3a2"]],
-      [["#2f4438", "#e4e0d6"], ["#24352c", "#cdc8bb"], ["#1b2620", "#b7b1a2"]],
-      [["#44443f", "#d9d0bb"], ["#383834", "#c6bca4"]],
-      [["#e6ddcb", "#7b7d55"], ["#c8bda6", "#66683f"]],
-      [["#c58b4e", "#a9622a"], ["#dbe4e4", "#ecdcc2"]],
-      [["#d8ccb6", "#eceae4"], ["#cdbfa7", "#e0ddd5"], ["#b9ac97", "#cbc7bd"]],
-      [["#b8975a", "#b9bdc0"], ["#d9bd83", "#dde0e2"], ["#8f7444", "#8b9094"]],
-    ];
-    const paint = (art, index, value) => {
-      const svg = art.querySelector("svg");
-      if (!svg) return;
-      svg.dataset.original = svg.dataset.original || svg.innerHTML;
-      let html = svg.dataset.original;
-      if (value === "alternate") for (const [from, to] of repaint[index]) html = html.split(from).join(to);
-      svg.innerHTML = html;
-    };
-    const artOf = index => document.querySelector("#detail-" + index + " .detail-image > *");
     const panels = () => products.map((product, index) => ({ product, index, panel: document.querySelector("#detail-" + index) })).filter(item => item.panel);`;
 
 const chunks = [
@@ -262,7 +245,7 @@ const chunks = [
     const chips = make("div", { className: "category-chips" });
     const count = make("p", { id: "result-count" });
     count.setAttribute("role", "status");
-    for (const [value, label] of [["", "전체"], ["가방", "가방"], ["주방", "주방"], ["문구", "문구"]]) {
+    for (const [value, label] of [...category.options].map(option => [option.value, option.textContent])) {
       const chip = make("button", { type: "button", textContent: label });
       chip.dataset.value = value;
       chip.addEventListener("click", () => { category.value = value; filterCatalog(); });
@@ -297,13 +280,7 @@ const chunks = [
   [85, String.raw`
     for (const card of cards) {
       const index = Number(card.id.split("-")[1]);
-      const dots = make("div", { className: "color-dots", ariaLabel: "색상 2가지" });
-      for (const color of swatchColors[index]) {
-        const dot = make("span");
-        dot.style.background = color;
-        dots.append(dot);
-      }
-      card.querySelector("p").after(dots);
+      card.querySelector("p").after(make("div", { className: "card-note", textContent: products[index].description || "" }));
     }`],
   [86, String.raw`
     const reset = make("button", { type: "button", textContent: "전체 상품 보기" });
@@ -313,13 +290,11 @@ const chunks = [
     for (const { product, index, panel } of panels()) {
       panel.prepend(make("nav", { className: "breadcrumbs", ariaLabel: "현재 위치" }, make("a", { href: "#home", textContent: "홈" }), "/", make("a", { href: "#catalog", textContent: product.category }), "/", make("span", { textContent: product.name })));
       const select = panel.querySelector("[data-option]");
-      const swatches = make("div", { className: "swatches", role: "group", ariaLabel: "색상" });
-      const colors = { available: swatchColors[index][0], "sold-out": soldColors[index], alternate: swatchColors[index][1] };
+      const swatches = make("div", { className: "swatches", role: "group", ariaLabel: "옵션" });
       const mark = () => { for (const button of swatches.children) button.setAttribute("aria-pressed", String(button.dataset.value === select.value)); };
       for (const option of select.options) {
         const button = make("button", { type: "button", textContent: option.textContent });
         button.dataset.value = option.value;
-        button.style.setProperty("--swatch", colors[option.value]);
         button.addEventListener("click", () => { select.value = option.value; select.dispatchEvent(new Event("change", { bubbles: true })); });
         swatches.append(button);
       }
@@ -331,9 +306,14 @@ const chunks = [
       panel.querySelector("[data-zoom-image]").replaceWith(view);
     }`],
   [88, String.raw`
-    for (const { index, panel } of panels()) {
-      const select = panel.querySelector("[data-option]");
-      select.addEventListener("change", () => paint(artOf(index), index, select.value));
+    for (const { panel } of panels()) {
+      const links = [...panel.querySelectorAll('.shop-extra li a[href^="#detail-"]')];
+      if (!links.length) continue;
+      links[0].closest("ul").classList.add("related-grid");
+      for (const link of links) {
+        const art = document.querySelector("#product-" + link.getAttribute("href").split("-")[1] + " .product-art");
+        link.prepend(art.cloneNode(true));
+      }
     }`],
   [89, String.raw`
     for (const { product, panel } of panels()) {
@@ -404,7 +384,6 @@ const chunks = [
         const source = document.querySelector("#product-" + line.index + " .product-art");
         const thumb = source.cloneNode(true);
         thumb.classList.add("thumb");
-        paint(thumb, line.index, line.variant === 1 ? "alternate" : "available");
         item.firstChild.remove();
         item.prepend(thumb, make("span", { className: "line-name" }, line.name + " × " + line.quantity, make("small", { textContent: "개당 " + krw(products[line.index].price) })));
       });

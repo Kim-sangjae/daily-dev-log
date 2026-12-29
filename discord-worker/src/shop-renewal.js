@@ -1,3 +1,5 @@
+import { PHOTO_STAGE, categories } from "./shop-photos.js";
+
 // 67단계부터의 화면 리뉴얼. 모든 변경은 stage 조건 안에서만 적용된다.
 export const renewalStages = [
   ["디자인 기본", "style: introduce a refined design system", "글꼴 크기·색·버튼·입력창의 기본 디자인을 차분한 흑백 톤으로 다시 잡았다.", "버튼과 입력창의 모양이 모든 화면에서 같은지 확인한다."],
@@ -14,34 +16,23 @@ export const renewalStages = [
   ["고객센터와 푸터", "style: finish support pages and footer", "공지·문의·이벤트 화면과 여러 단의 하단 정보를 다듬었다.", "하단 링크로 공지와 문의를 연다."],
 ];
 
-export const extraProducts = [
-  { name: "캔버스 크로스백", price: 32000, category: "가방", description: "가볍게 걸치는 작은 캔버스 가방.", options: ["차콜", "카키"], alternate: "에크루", spec: ["면 캔버스", "24 × 18cm"] },
-  { name: "코튼 파우치", price: 12000, category: "가방", description: "작은 소지품을 나눠 담는 지퍼 파우치.", options: ["에크루", "그레이"], alternate: "올리브", spec: ["면", "20 × 13cm"] },
-  { name: "유리 텀블러", price: 15000, category: "주방", description: "음료의 색이 비치는 가벼운 유리컵.", options: ["클리어", "스모크"], alternate: "앰버", spec: ["내열 유리", "400mL"] },
-  { name: "스톤 플레이트", price: 21000, category: "주방", description: "잔잔한 점 무늬가 있는 원형 접시.", options: ["샌드", "차콜"], alternate: "화이트", spec: ["세라믹", "지름 22cm"] },
-  { name: "브라스 펜", price: 16000, category: "문구", description: "손에 묵직하게 잡히는 황동 볼펜.", options: ["브라스", "블랙"], alternate: "실버", spec: ["황동", "13cm"] },
-];
 
 const shadow = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="12" fill="#000" opacity=".07"/>`;
 const artwork = [
   `${shadow(200, 404, 122)}<path d="M150 208c0-118 100-118 100 0" fill="none" stroke="#a98d68" stroke-width="13"/><path d="M98 196h204l-16 202H114z" fill="#cdb48f"/><path d="M98 196h204l-2 24H100z" fill="#b99d76"/><rect x="176" y="286" width="48" height="26" fill="#efe6d6"/>`,
   `${shadow(196, 390, 100)}<path d="M268 232c66-4 62 100-6 96" fill="none" stroke="#d9d3c8" stroke-width="22"/><path d="M118 196h156v150q0 40-40 40h-76q-40 0-40-40z" fill="#f4f1ea"/><ellipse cx="196" cy="196" rx="78" ry="16" fill="#d9d3c8"/><ellipse cx="196" cy="199" rx="66" ry="10" fill="#5b4231"/>`,
-  `${shadow(206, 408, 100)}<g transform="rotate(6 200 260)"><rect x="128" y="124" width="150" height="272" rx="8" fill="#2f4438"/><rect x="128" y="124" width="18" height="272" fill="#24352c"/><rect x="250" y="124" width="8" height="272" fill="#1b2620"/><rect x="172" y="180" width="60" height="3" fill="#c9ad78"/></g>`,
-  `${shadow(200, 398, 112)}<path d="M128 232C120 70 290 70 272 232" fill="none" stroke="#2c2c2a" stroke-width="9"/><rect x="98" y="224" width="204" height="166" rx="28" fill="#44443f"/><path d="M98 252q102 50 204 0v-2q0-26-28-26H126q-28 0-28 28z" fill="#383834"/><rect x="178" y="304" width="44" height="6" fill="#c9c4b8"/>`,
-  `${shadow(200, 376, 120)}<path d="M92 236h216l-10 120q-2 18-20 18H122q-18 0-20-18z" fill="#e6ddcb"/><rect x="92" y="236" width="216" height="14" fill="#c8bda6"/><path d="M262 243l26 44" stroke="#8f8570" stroke-width="5"/><circle cx="290" cy="292" r="8" fill="#8f8570"/>`,
-  `${shadow(200, 408, 70)}<path d="M138 140h124l-16 250q-2 14-16 14h-60q-14 0-16-14z" fill="#dbe4e4" opacity=".75"/><path d="M147 236h106l-9 150q-1 8-9 8h-70q-8 0-9-8z" fill="#c58b4e" opacity=".8"/><ellipse cx="200" cy="140" rx="62" ry="11" fill="none" stroke="#aebcbc" stroke-width="4"/><path d="M160 160l10 210" stroke="#fff" stroke-width="7" opacity=".7"/>`,
-  `${shadow(204, 366, 140)}<ellipse cx="200" cy="276" rx="148" ry="90" fill="#b9ac97"/><ellipse cx="200" cy="268" rx="148" ry="88" fill="#d8ccb6"/><ellipse cx="200" cy="270" rx="106" ry="60" fill="#cdbfa7"/><g fill="#8d8170"><circle cx="150" cy="255" r="3"/><circle cx="232" cy="292" r="2"/><circle cx="256" cy="246" r="3"/><circle cx="188" cy="310" r="2"/><circle cx="110" cy="280" r="2"/></g>`,
-  `${shadow(214, 402, 96)}<g transform="rotate(34 200 260)"><rect x="188" y="100" width="24" height="270" rx="5" fill="#b8975a"/><rect x="194" y="100" width="6" height="270" fill="#d9bd83"/><path d="M188 370h24l-12 38z" fill="#77705f"/><rect x="212" y="120" width="7" height="92" rx="3" fill="#8f7444"/></g>`,
+  `${shadow(206, 408, 100)}<g transform="rotate(6 200 260)"><rect x="128" y="124" width="150" height="272" rx="8" fill="#2f4438"/><rect x="128" y="124" width="18" height="272" fill="#24352c"/><rect x="250" y="124" width="8" height="272" fill="#1b2620"/><rect x="172" y="180" width="60" height="3" fill="#c9ad78"/></g>`
 ];
 
 export function productArt(product, index) {
+  if (product.photo) return `<div class="product-art product-photo"><img src="${product.photo}" alt="${product.name} 상품 사진" loading="lazy"></div>`;
   return `<div class="product-art" role="img" aria-label="${product.name} 제품 일러스트"><svg viewBox="0 0 400 500" aria-hidden="true">${artwork[index]}</svg></div>`;
 }
 
-export function storeHeader() {
+export function storeHeader(stage) {
   return `<header class="store-header"><button id="shop-menu" type="button" aria-controls="shop-navigation" aria-expanded="false" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="wordmark" href="#home">일상의 물건</a>
     <div class="header-icons"><a href="#account" aria-label="마이페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a><a href="#catalog" data-focus-search aria-label="상품 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></a><a href="#cart-title" aria-label="장바구니"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/></svg><span id="nav-cart-count">0</span></a></div>
-    <nav id="shop-navigation" data-collapsed aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog" data-category="">전체 상품</a><a href="#catalog" data-category="가방">가방</a><a href="#catalog" data-category="주방">주방</a><a href="#catalog" data-category="문구">문구</a><a href="#events">이벤트</a><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#login">샘플 로그인</a></nav></header>`;
+    <nav id="shop-navigation" data-collapsed aria-label="쇼핑몰 메뉴"><a href="#home">홈</a><a href="#catalog" data-category="">전체 상품</a>${categories(stage).map(name => `<a href="#catalog" data-category="${name}">${name}</a>`).join("")}<a href="#events">이벤트</a><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#login">샘플 로그인</a></nav></header>`;
 }
 
 export function sectionTitle(stage) {
@@ -81,8 +72,8 @@ export function renewalScript(stage) {
     }` : ""}`;
 }
 
-export function editorialHero() {
-  return `<section class="hero hero-editorial" data-banner><div class="hero-copy"><p class="eyebrow">WINTER SELECTION</p><h1>매일의 결을<br>고르다</h1><p>오래 곁에 두고 쓰는 가방과 주방, 문구.</p><a href="#catalog">컬렉션 보기</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 500">${artwork[0]}</svg><svg viewBox="0 0 400 500">${artwork[1]}</svg></div></section>`;
+export function editorialHero(stage) {
+  return `<section class="hero hero-editorial" data-banner><div class="hero-copy"><p class="eyebrow">WINTER SELECTION</p><h1>매일의 결을<br>고르다</h1><p>오래 곁에 두고 쓰는 ${stage >= PHOTO_STAGE ? "패션 소품과 주방, 리빙, 문구" : "가방과 주방, 문구"}.</p><a href="#catalog">컬렉션 보기</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 400 500">${artwork[0]}</svg><svg viewBox="0 0 400 500">${artwork[1]}</svg></div></section>`;
 }
 
 export function richFooter(stage) {

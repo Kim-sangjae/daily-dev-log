@@ -1,3 +1,4 @@
+import { categories } from "./shop-photos.js";
 import { productArt } from "./shop-renewal.js";
 import { sampleAddresses, detailExtras, accountExtras } from "./shop-polish.js";
 
@@ -52,7 +53,7 @@ function demoStyles() {
 function catalogControls(stage) {
   if (stage < 15) return "";
   return `<div class="catalog-controls"><label for="category">카테고리</label>
-    <select id="category"><option value="">전체</option><option>가방</option><option>주방</option><option>문구</option></select>
+    <select id="category"><option value="">전체</option>${categories(stage).map(name => `<option>${name}</option>`).join("")}</select>
     ${stage >= 16 ? '<label for="price-sort">정렬</label><select id="price-sort"><option value="default">기본</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option></select>' : ""}
     <button type="button" id="filter-reset">검색 초기화</button></div>`;
 }
