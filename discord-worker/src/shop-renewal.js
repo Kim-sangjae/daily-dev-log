@@ -136,6 +136,18 @@ const rules = [
     .product-art { overflow: hidden; aspect-ratio: 1; background: #f1f1f1; }
     .product-art svg { display: block; width: 100%; height: 100%; }
   `],
+  [70, `
+    .hero[data-banner] { height: 26rem; min-height: 0; overflow: hidden; }
+    section.hero[data-banner]:not(.hero-editorial):not([hidden]) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 6vw, 5rem); }
+    .hero-editorial { grid-template-columns: 1fr 1fr; }
+    .hero-art { min-height: 0; height: 100%; }
+    .hero-art svg { min-width: 0; max-height: 100%; }
+    @media (max-width: 760px) {
+      .hero[data-banner] { height: 33rem; }
+      .hero-editorial { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+      .hero-editorial .hero-copy { padding: 2rem; }
+    }
+  `],
   [71, `
     .section-title { width: 100%; text-align: center; margin: 5rem 0 2.5rem; }
     .section-title h2 { margin: 0 0 .5rem; font-size: 1.6rem; font-weight: 400; }
