@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:70 interaction:1587398391606935572 -->
+<!-- shop-stage:71 interaction:1587400292776026122 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -126,6 +126,22 @@
       .hero-editorial .hero-copy { padding: 2rem; }
     }
   
+    .section-title { width: 100%; text-align: center; margin: 5rem 0 2.5rem; }
+    .section-title h2 { margin: 0 0 .5rem; font-size: 1.6rem; font-weight: 400; }
+    .section-title p { color: #999; }
+    #products { grid-template-columns: repeat(auto-fill, minmax(min(46%, 17rem), 1fr)); gap: 3.5rem clamp(.75rem, 3vw, 2.5rem); }
+    #products li { display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: 0; border-radius: 0; background: none; }
+    #products li > :first-child { width: 100%; border-radius: 0; }
+    #products h2 { margin: 1rem 0 .3rem; font-size: .95rem; font-weight: 700; }
+    #products small { display: none; }
+    #products li p { color: #333; }
+    #products button { width: 100%; margin: .75rem 0 0; background: #fff; color: #161616; border-color: #ddd; }
+    #products button:hover { background: #161616; color: #fff; opacity: 1; }
+    @media (hover: hover) {
+      #products button { opacity: 0; }
+      #products li:hover button, #products li:focus-within button { opacity: 1; }
+    }
+  
   </style>
 </head>
 <body>
@@ -137,7 +153,7 @@
     <section class="hero" data-banner hidden><h2>겨울의 일상</h2><p>겨울에 어울리는 생활용품 모음</p><a href="#events">행사 안내</a></section><div aria-label="배너 전환"><button type="button" data-banner-turn="-1">이전 배너</button><button type="button" data-banner-turn="1">다음 배너</button></div>
     <section class="featured" aria-label="추천 상품"><h2>이번 주 추천</h2><a href="#product-0">린넨 토트백</a><a href="#product-1">세라믹 머그</a></section>
     <section id="catalog" aria-label="전체 상품">
-    <label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
+    <div class="section-title"><h2>NEW ARRIVALS</h2><p>이번 시즌 새로 들인 생활의 물건</p></div><label for="search">상품 이름 검색</label> <input id="search" type="search"><p id="no-results" role="status" hidden>검색 결과가 없습니다.</p>
     <div class="catalog-controls"><label for="category">카테고리</label>
     <select id="category"><option value="">전체</option><option>가방</option><option>주방</option><option>문구</option></select>
     <label for="price-sort">정렬</label><select id="price-sort"><option value="default">기본</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option></select>
