@@ -41,12 +41,11 @@ AI가 실행 때마다 만드는 것이 아니라, 코드에 써 둔 화면을 `
    node scripts/check-shop.mjs
    ```
 
-4. 커밋해서 `main`에 올린 뒤 Worker를 배포한다. 배포해야 `/자동기록`이 새 단계를 안다.
+4. 커밋해서 `main`에 올린다. Cloudflare Workers Builds가 자동으로 배포한다(2026-12-29 연결, 루트 디렉터리 `discord-worker`). 배포가 성공한 뒤부터 `/자동기록`이 새 단계를 안다.
 
-   ```bash
-   cd discord-worker
-   npx wrangler deploy
-   ```
+   배포 결과는 GitHub 커밋의 검사(check) 표시나 Cloudflare 대시보드의 배포 탭에서 확인한다. 수동 배포가 필요하면 `discord-worker`에서 `npx wrangler deploy`를 실행한다.
+
+`main`에 올리는 모든 커밋(`/자동기록`, `/기록` 포함)이 재배포를 일으킬 수 있다.
 
 ## 주의
 
