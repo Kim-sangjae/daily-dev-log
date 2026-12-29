@@ -8,6 +8,10 @@
 
 PC가 꺼져 있어도 Discord의 `/기록` 명령으로 저장할 수 있습니다. 설정 방법은 [DISCORD_SETUP.md](DISCORD_SETUP.md)를 참고하세요.
 
+## 쇼핑몰 단계별 작업 (`/자동기록`)
+
+Discord의 `/자동기록` 명령은 미리 작성해 둔 쇼핑몰 데모를 한 단계씩 커밋합니다. 구조와 새 단계를 추가하는 방법은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+
 ## 준비
 
 - Git

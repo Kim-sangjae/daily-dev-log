@@ -52,7 +52,7 @@ cd discord-worker
 npx wrangler login
 ```
 
-`wrangler.toml`의 Discord ID 세 곳에 실제 값을 입력합니다.
+Discord ID 세 개는 `wrangler.toml`에 적지 않고, 첫 배포 뒤 Cloudflare 대시보드의 Worker → **설정 → 변수 및 비밀**에 일반 변수로 추가합니다. `keep_vars = true`라서 다시 배포해도 유지됩니다.
 
 - `DISCORD_APPLICATION_ID`: Discord 앱의 Application ID
 - `DISCORD_GUILD_ID`: 사용할 서버 ID
