@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:77 interaction:1588183194782531624 -->
+<!-- shop-stage:78 interaction:1588183214327996506 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -194,6 +194,18 @@
     #checkout-items li, #order-history li, #wish-list li { border-radius: 0; border-width: 0 0 1px; padding: .8rem 0; }
     #checkout-total { padding-block: .9rem; border-block: 2px solid #161616; margin-block: .75rem; font-size: 1.1rem; font-weight: 800; }
     #checkout form button { padding: .95rem; margin: 0; }
+  
+    #notices, #inquiries, #events, [id^="notice-"].shop-panel { max-width: 52rem; margin-inline: auto; }
+    #notice-list, #inquiry-list { grid-template-columns: 1fr; gap: 0; border-top: 2px solid #161616; }
+    #notice-list li, #inquiry-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-radius: 0; border-width: 0 0 1px; padding: 1.1rem .25rem; }
+    .shop-panel details { border-bottom: 1px solid #ececec; padding-block: .9rem; }
+    .shop-panel nav { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .shop-panel nav button { margin: 0; background: #fff; color: #161616; border-color: #d6d6d6; }
+    dialog { border: 0; padding: 2rem; box-shadow: 0 1rem 3rem #0003; }
+    .footer-rich { max-width: none; margin-top: 5rem; padding-block: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 2rem; border-top: 1px solid #161616; font-size: .8rem; }
+    .footer-rich h3 { margin: 0 0 .5rem; font-size: .72rem; letter-spacing: .15em; }
+    .footer-rich a { display: block; padding-block: .2rem; }
+    .footer-rich p { color: #777; max-width: 20rem; }
   
     .product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     main section.hero[data-banner] { background-color: #d8c6b2; background-repeat: no-repeat; background-size: cover; background-position: right 70%; color: #1c1915; }
@@ -731,7 +743,11 @@
       <button value="today">오늘 하루 닫기</button></form></dialog>
   
     
-    <footer class="shop-footer"><strong>일상의 물건</strong><a href="#catalog">상품</a><a href="#notices">공지</a><a href="#inquiries">문의</a></footer>
+    <footer class="shop-footer footer-rich">
+    <div><strong>일상의 물건</strong><p>매일 손이 가는 물건을 고르는 체험용 스토어입니다. 실제 결제와 배송은 없습니다.</p></div>
+    <div><h3>SHOP</h3><a href="#catalog">전체 상품</a><a href="#cart-title">장바구니</a><a href="#account">마이페이지</a></div>
+    <div><h3>HELP</h3><a href="#notices">공지</a><a href="#inquiries">문의</a><a href="#events">이벤트</a></div>
+  </footer>
     <dialog id="product-viewer" aria-label="상품 이미지"><div id="viewer-image"></div><form method="dialog"><button>닫기</button></form></dialog>
     <section class="shop-panel" id="missing-page" aria-labelledby="missing-title"><h2 id="missing-title">페이지를 찾을 수 없어요</h2><p><a href="#catalog">상품 목록으로 돌아가기</a></p></section>
   <p id="cart-toast" role="status"></p>
