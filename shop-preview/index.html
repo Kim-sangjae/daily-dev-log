@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:81 interaction:1588499733088043210 -->
+<!-- shop-stage:82 interaction:1588499756957573271 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -231,6 +231,14 @@
     .section-title { margin: 4.5rem 0 2rem; }
     .section-title h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: .06em; }
     .footer-rich { margin-top: 6rem; }
+  
+    div[aria-label="배너 전환"] { align-items: center; gap: .75rem; margin-top: .9rem; }
+    [data-banner-turn] { width: 2rem; height: 2rem; margin: 0; padding: 0; font-size: 1.1rem; }
+    .banner-dot { width: .5rem; height: .5rem; margin: 0; padding: 0; border: 0; border-radius: 1rem; background: #d0d0d0; }
+    .banner-dot[aria-current="true"] { width: 1.4rem; background: var(--ink); }
+    section.hero:not(.hero-editorial) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 8vw, 6rem); background: #262b28; color: #fff; min-height: 26rem; }
+    section.hero:not(.hero-editorial) a { background: #fff; color: #171717; }
+    .hero-editorial { min-height: 26rem; }
   
     .product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     main section.hero[data-banner] { background-color: #d8c6b2; background-repeat: no-repeat; background-size: cover; background-position: right 70%; color: #1c1915; }
@@ -1437,6 +1445,28 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { cartToast.textContent = ""; }, 2500);
       });
+    }
+    {
+    const make = (tag, props = {}, ...children) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children);
+      return node;
+    };
+    const krw = value => won.format(value) + "원";
+    const panels = () => products.map((product, index) => ({ product, index, panel: document.querySelector("#detail-" + index) })).filter(item => item.panel);
+    {
+    const nav = document.querySelector('[aria-label="배너 전환"]');
+    const [previous, next] = nav.querySelectorAll("[data-banner-turn]");
+    const slides = [...document.querySelectorAll("[data-banner]")];
+    previous.textContent = "‹"; previous.setAttribute("aria-label", "이전 배너");
+    next.textContent = "›"; next.setAttribute("aria-label", "다음 배너");
+    const dots = slides.map((slide, index) => make("button", { type: "button", className: "banner-dot", ariaLabel: (index + 1) + "번째 배너" }));
+    next.before(...dots);
+    const mark = () => dots.forEach((dot, index) => dot.setAttribute("aria-current", String(!slides[index].hidden)));
+    dots.forEach((dot, index) => dot.addEventListener("click", () => { if (slides[index].hidden) next.click(); }));
+    nav.addEventListener("click", mark);
+    mark();
+    }
     }
   </script>
 </body>
