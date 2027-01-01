@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:79 interaction:1588183240097923213 -->
+<!-- shop-stage:80 interaction:1588499710694400080 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -209,6 +209,15 @@
     .footer-rich p { color: #777; max-width: 20rem; }
   
     body { font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.65; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  
+    :root { --ink: #171717; --sub: #6b6b6b; --line: #e8e8e8; --tile: #f4f4f2; --accent: #a5442a; }
+    body, a { color: var(--ink); }
+    .section-title p, .catalog-controls label, label[for="search"], #filter-reset, #cart-count, .footer-rich p, [data-banner-turn], #recent-clear, small { color: var(--sub); }
+    .product-art, .hero { background: var(--tile); }
+    .hero-art { background: #ecebe7; }
+    #nav-cart-count { background: var(--accent); }
+    #checkout-total { background: var(--tile); border-radius: 0; padding: .7rem; }
+    .shop-panel [role="alert"] { color: var(--accent); }
   
     .product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     main section.hero[data-banner] { background-color: #d8c6b2; background-repeat: no-repeat; background-size: cover; background-position: right 70%; color: #1c1915; }
