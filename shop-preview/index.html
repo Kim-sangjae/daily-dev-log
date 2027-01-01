@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- shop-stage:83 interaction:1588499778709356575 -->
+<!-- shop-stage:84 interaction:1588499808081944687 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -246,6 +246,13 @@
     #filter-reset { min-height: 2.2rem; }
     .category-chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
     #result-count { width: 100%; font-size: .75rem; color: var(--sub); border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+  
+    #products li { position: relative; }
+    #wish-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    #products button.heart { position: absolute; top: .6rem; right: .6rem; width: 2.3rem; height: 2.3rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #ffffffd9; color: var(--ink); font-size: 1.15rem; line-height: 1; opacity: 1; }
+    #products button.heart[aria-pressed="true"] { color: var(--accent); }
+    #products li > :first-child { transition: filter .25s; }
+    #products li:hover > :first-child { filter: brightness(.96); }
   
     .product-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     main section.hero[data-banner] { background-color: #d8c6b2; background-repeat: no-repeat; background-size: cover; background-position: right 70%; color: #1c1915; }
@@ -1493,6 +1500,24 @@
     document.addEventListener("click", () => setTimeout(update));
     category.addEventListener("change", update);
     update();
+    }
+    {
+    const hearts = cards.map(card => {
+      const index = Number(card.id.split("-")[1]);
+      const heart = make("button", { type: "button", className: "heart", ariaLabel: products[index].name + " 찜하기" });
+      heart.addEventListener("click", () => toggleWishlist(index));
+      card.append(heart);
+      return { heart, index };
+    });
+    const sync = () => {
+      for (const { heart, index } of hearts) {
+        const active = wished.includes(index);
+        heart.textContent = active ? "♥" : "♡";
+        heart.setAttribute("aria-pressed", String(active));
+      }
+    };
+    document.addEventListener("click", sync);
+    sync();
     }
     }
   </script>
